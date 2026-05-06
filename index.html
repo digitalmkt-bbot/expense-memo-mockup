@@ -3,1227 +3,1365 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Expense Memo System — UI Mockup</title>
+<title>Expense Memo System — UI v2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 <style>
   :root {
-    --bg: #F7F5EF;
+    --bg: #0E0E1A;
+    --canvas-1: #F0E9FF;
+    --canvas-2: #FCE8F4;
+    --canvas-3: #E8E1FF;
     --surface: #FFFFFF;
-    --surface-2: #FBFAF6;
-    --ink: #0F2540;
-    --ink-2: #4A5D75;
-    --ink-3: #8A99AE;
-    --ink-4: #BCC5D2;
-    --line: #E8E3D6;
-    --line-soft: #F0EBDD;
-    --primary: #0F2540;
-    --accent: #D9603F;
-    --accent-2: #B84F32;
-    --accent-soft: #FBE5DC;
+    --surface-soft: #F8F5FF;
+    --ink: #1A1A2E;
+    --ink-2: #6B6B85;
+    --ink-3: #A8A8C0;
+    --ink-4: #D4D0E5;
+    --line: #EBE5F7;
+    --line-soft: #F4F0FA;
+    --purple: #5B3FE5;
+    --purple-2: #4530B8;
+    --purple-3: #7B5FFF;
+    --purple-soft: #EBE3FF;
+    --purple-deep: #2A1A6B;
+    --lime: #C5F26A;
+    --lime-2: #B0E444;
+    --lime-deep: #8FB82E;
     --success: #2D8F7C;
     --success-soft: #DDF0EB;
-    --warning: #C8932A;
-    --warning-soft: #F6ECCD;
-    --danger: #B84545;
-    --danger-soft: #F4DDDB;
-    --info: #3A6FA0;
-    --info-soft: #DCE7F3;
-    --purple: #6B5B95;
-    --purple-soft: #E5DFF0;
+    --warning: #FFB547;
+    --warning-soft: #FFF2DC;
+    --danger: #FF5757;
+    --danger-soft: #FFE0E0;
+    --info: #4A7BFF;
+    --info-soft: #DEE7FF;
   }
   * { box-sizing: border-box; }
-  html, body { font-family: 'Sora', 'IBM Plex Sans Thai', system-ui, sans-serif; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  html, body {
+    font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Thai', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+  }
   .font-mono { font-family: 'JetBrains Mono', monospace; }
-  .font-thai { font-family: 'IBM Plex Sans Thai', 'Sora', sans-serif; }
+  .font-thai { font-family: 'IBM Plex Sans Thai', 'Plus Jakarta Sans', sans-serif; }
+  .canvas-bg {
+    background:
+      radial-gradient(ellipse 80% 60% at 100% 100%, var(--canvas-2) 0%, transparent 50%),
+      radial-gradient(ellipse 90% 70% at 0% 0%, var(--canvas-3) 0%, transparent 50%),
+      linear-gradient(135deg, var(--canvas-1) 0%, var(--canvas-2) 100%);
+  }
   .screen { display: none; min-height: 100vh; }
   .screen.active { display: block; }
   .page { display: none; }
-  .page.active { display: block; }
-  .nav-item { transition: all .15s ease; }
-  .nav-item:hover { background: rgba(15, 37, 64, 0.06); }
-  .nav-item.active { background: var(--ink); color: white; }
-  .nav-item.active .nav-dot { background: var(--accent); }
-  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; letter-spacing: .02em; text-transform: uppercase; }
-  .badge-dot { width: 5px; height: 5px; border-radius: 999px; }
-  .stat-card { transition: all .2s ease; }
-  .stat-card:hover { transform: translateY(-2px); box-shadow: 0 12px 32px -16px rgba(15, 37, 64, 0.12); }
-  .table-row { transition: background .1s ease; }
-  .table-row:hover { background: var(--surface-2); }
-  .btn-primary { background: var(--ink); color: white; transition: all .15s; }
-  .btn-primary:hover { background: #1a3556; transform: translateY(-1px); box-shadow: 0 8px 20px -8px rgba(15, 37, 64, 0.4); }
-  .btn-accent { background: var(--accent); color: white; transition: all .15s; }
-  .btn-accent:hover { background: var(--accent-2); }
+  .page.active { display: block; animation: fadeIn .3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .nav-icon {
+    width: 44px; height: 44px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--ink-3); transition: all .2s; cursor: pointer; position: relative;
+  }
+  .nav-icon:hover { background: rgba(255,255,255,0.06); color: white; }
+  .nav-icon.active { background: var(--lime); color: var(--ink); }
+  .nav-icon .nav-tooltip {
+    position: absolute; left: 56px; top: 50%; transform: translateY(-50%);
+    background: var(--ink); color: white; padding: 6px 12px; border-radius: 8px;
+    font-size: 12px; white-space: nowrap; opacity: 0; pointer-events: none;
+    transition: all .2s; z-index: 100; font-family: 'IBM Plex Sans Thai', sans-serif;
+  }
+  .nav-icon:hover .nav-tooltip { opacity: 1; left: 60px; }
+  .nav-icon .nav-badge {
+    position: absolute; top: 4px; right: 4px;
+    background: var(--purple); color: white; font-size: 9px; font-weight: 600;
+    padding: 1px 5px; border-radius: 10px; font-family: 'JetBrains Mono', monospace;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
+    letter-spacing: .01em;
+  }
+  .badge-dot { width: 6px; height: 6px; border-radius: 999px; }
+  .stat-card {
+    background: white; border-radius: 24px; padding: 20px;
+    transition: all .3s; border: 1px solid rgba(255,255,255,0.5);
+  }
+  .stat-card:hover { transform: translateY(-3px); box-shadow: 0 16px 40px -16px rgba(91, 63, 229, 0.25); }
+  .table-row { transition: background .15s ease; }
+  .table-row:hover { background: var(--surface-soft); }
+  .btn-purple {
+    background: var(--purple); color: white;
+    transition: all .2s; font-weight: 600;
+    box-shadow: 0 4px 12px -4px rgba(91, 63, 229, 0.4);
+  }
+  .btn-purple:hover { background: var(--purple-2); transform: translateY(-1px); box-shadow: 0 8px 20px -6px rgba(91, 63, 229, 0.5); }
+  .btn-lime {
+    background: var(--lime); color: var(--ink);
+    transition: all .2s; font-weight: 600;
+    box-shadow: 0 4px 12px -4px rgba(176, 228, 68, 0.5);
+  }
+  .btn-lime:hover { background: var(--lime-2); transform: translateY(-1px); }
+  .btn-dark { background: var(--ink); color: white; transition: all .2s; }
+  .btn-dark:hover { background: #2A2A45; transform: translateY(-1px); }
   .btn-ghost { color: var(--ink-2); transition: all .15s; }
-  .btn-ghost:hover { background: var(--surface-2); color: var(--ink); }
-  .input { background: white; border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; font-size: 14px; transition: all .15s; }
-  .input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(15, 37, 64, 0.08); }
+  .btn-ghost:hover { background: var(--surface-soft); color: var(--ink); }
+  .btn-circle {
+    width: 36px; height: 36px; border-radius: 999px;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: all .2s;
+  }
+  .input-pill {
+    background: white; border: 1px solid var(--line); border-radius: 999px;
+    padding: 12px 20px; font-size: 14px; transition: all .2s;
+  }
+  .input-pill:focus { outline: none; border-color: var(--purple); box-shadow: 0 0 0 4px var(--purple-soft); }
+  .input-card {
+    background: white; border: 1px solid var(--line); border-radius: 16px;
+    padding: 12px 16px; font-size: 14px; transition: all .2s;
+  }
+  .input-card:focus { outline: none; border-color: var(--purple); box-shadow: 0 0 0 4px var(--purple-soft); }
   .timeline-step { position: relative; }
-  .timeline-step::before { content: ''; position: absolute; left: 15px; top: 32px; bottom: -16px; width: 2px; background: var(--line); }
+  .timeline-step::before {
+    content: ''; position: absolute; left: 19px; top: 40px; bottom: -16px;
+    width: 2px; background: var(--line);
+  }
   .timeline-step:last-child::before { display: none; }
-  .timeline-step.done::before { background: var(--success); }
-  .timeline-step.current::before { background: linear-gradient(to bottom, var(--accent), var(--line) 50%); }
-  .scroll-x { scrollbar-width: thin; }
+  .timeline-step.done::before { background: var(--lime-deep); }
+  .timeline-step.current::before { background: linear-gradient(to bottom, var(--purple), var(--line) 50%); }
   .scroll-x::-webkit-scrollbar { height: 6px; }
-  .scroll-x::-webkit-scrollbar-track { background: transparent; }
-  .scroll-x::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
-  .grid-bg { background-image: linear-gradient(var(--line-soft) 1px, transparent 1px), linear-gradient(90deg, var(--line-soft) 1px, transparent 1px); background-size: 24px 24px; }
-  .glow { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .5; pointer-events: none; }
+  .scroll-x::-webkit-scrollbar-thumb { background: var(--ink-4); border-radius: 3px; }
   /* Status badges */
-  .st-draft { background: #EEF1F4; color: #5C6B7E; }
+  .st-draft { background: #F0EEF7; color: #6B6B85; }
   .st-submitted { background: var(--info-soft); color: var(--info); }
   .st-manager { background: var(--info-soft); color: var(--info); }
   .st-accounting { background: var(--purple-soft); color: var(--purple); }
   .st-director { background: var(--success-soft); color: var(--success); }
-  .st-payment { background: var(--warning-soft); color: var(--warning); }
-  .st-paid { background: var(--success-soft); color: var(--success); }
-  .st-waiting { background: var(--warning-soft); color: var(--warning); }
-  .st-closed { background: #DCE0E5; color: #4A5D75; }
+  .st-payment { background: var(--warning-soft); color: #B27A2A; }
+  .st-paid { background: #DCFAE6; color: #1F8B4F; }
+  .st-waiting { background: var(--warning-soft); color: #B27A2A; }
+  .st-closed { background: #E0DCEA; color: #4A4A65; }
   .st-rejected { background: var(--danger-soft); color: var(--danger); }
-  .st-revision { background: var(--accent-soft); color: var(--accent-2); }
-  /* Floating label demo */
-  .demo-banner { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--ink); color: white; padding: 10px 18px; border-radius: 999px; font-size: 12px; z-index: 100; box-shadow: 0 8px 28px -8px rgba(0,0,0,.4); display: flex; gap: 12px; align-items: center; }
-  .demo-banner button { background: var(--accent); padding: 4px 12px; border-radius: 999px; font-size: 11px; }
+  .st-revision { background: #FFE8D6; color: #C26A2B; }
+  /* Hero gradient card */
+  .hero-purple {
+    background: linear-gradient(135deg, var(--purple) 0%, var(--purple-2) 60%, var(--purple-3) 100%);
+    color: white; border-radius: 24px;
+    position: relative; overflow: hidden;
+  }
+  .hero-purple::after {
+    content: ''; position: absolute; right: -50px; bottom: -50px;
+    width: 250px; height: 250px; border-radius: 50%;
+    background: radial-gradient(circle, var(--lime) 0%, transparent 60%);
+    opacity: 0.3;
+  }
+  /* Demo banner */
+  .demo-banner {
+    position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+    background: var(--ink); color: white; padding: 10px 18px; border-radius: 999px;
+    font-size: 12px; z-index: 100; box-shadow: 0 8px 28px -8px rgba(0,0,0,.4);
+    display: flex; gap: 12px; align-items: center;
+  }
+  .demo-banner button { background: var(--lime); color: var(--ink); padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+  /* Avatar gradients */
+  .av-gradient-1 { background: linear-gradient(135deg, #5B3FE5, #7B5FFF); }
+  .av-gradient-2 { background: linear-gradient(135deg, #FF5757, #FF8585); }
+  .av-gradient-3 { background: linear-gradient(135deg, #2D8F7C, #4FBFA4); }
+  .av-gradient-4 { background: linear-gradient(135deg, #FFB547, #FFC97A); }
+  .av-gradient-5 { background: linear-gradient(135deg, #1A1A2E, #4A4A65); }
+  /* Toast */
+  @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+  @keyframes fadeOut { to { opacity: 0; transform: translateX(100%); } }
 </style>
 </head>
 <body>
 
-<!-- ===================== LOGIN SCREEN ===================== -->
+<!-- ========== LOGIN ========== -->
 <div id="screen-login" class="screen active">
-  <div class="min-h-screen grid lg:grid-cols-2 relative overflow-hidden">
-    <div class="glow" style="background: var(--accent); width: 400px; height: 400px; top: -100px; left: -100px;"></div>
-    <div class="glow" style="background: var(--info); width: 500px; height: 500px; bottom: -150px; right: -150px;"></div>
-
-    <!-- Left: Brand panel -->
-    <div class="relative bg-[#0F2540] text-white p-12 flex flex-col justify-between hidden lg:flex">
-      <div class="absolute inset-0 grid-bg opacity-[0.03]"></div>
-      <div class="relative">
-        <div class="flex items-center gap-3 mb-16">
-          <div class="w-10 h-10 rounded-lg bg-[#D9603F] flex items-center justify-center font-bold">M</div>
-          <div>
-            <div class="font-semibold tracking-tight">MEMO</div>
-            <div class="text-[10px] text-white/50 uppercase tracking-widest">Expense Management</div>
+  <div class="min-h-screen flex items-center justify-center p-6 canvas-bg">
+    <div class="w-full max-w-5xl bg-white rounded-[40px] shadow-2xl overflow-hidden grid lg:grid-cols-5">
+      <!-- Brand panel -->
+      <div class="lg:col-span-3 hero-purple p-12 flex flex-col justify-between min-h-[600px] relative">
+        <div class="relative z-10">
+          <div class="flex items-center gap-3 mb-12">
+            <div class="w-11 h-11 rounded-2xl bg-[#C5F26A] flex items-center justify-center font-bold text-[#1A1A2E] text-lg">M</div>
+            <div>
+              <div class="font-bold text-lg tracking-tight">MEMO</div>
+              <div class="text-[10px] text-white/60 uppercase tracking-widest">Expense Management</div>
+            </div>
+          </div>
+          <div class="font-thai">
+            <div class="text-xs uppercase tracking-widest text-[#C5F26A] font-semibold mb-4">ระบบจัดการค่าใช้จ่าย</div>
+            <h1 class="text-5xl font-extrabold leading-[1.1] mb-6">จัดการค่าใช้จ่าย<br>ทั้งบริษัท<br><span class="text-[#C5F26A]">ในที่เดียว</span></h1>
+            <p class="text-white/70 text-sm leading-relaxed max-w-md">ออก Memo · อนุมัติออนไลน์ · จ่ายเงิน · ติดตามใบเสร็จ · ทำรายงาน — ครบจบในระบบเดียว</p>
           </div>
         </div>
-        <div class="font-thai">
-          <div class="text-xs uppercase tracking-widest text-[#D9603F] mb-4">ระบบจัดการ Memo ค่าใช้จ่าย</div>
-          <h1 class="text-5xl font-light leading-tight mb-6">จัดการค่าใช้จ่าย<br>ทั้งบริษัท<br><span class="font-semibold italic text-[#D9603F]">ในที่เดียว</span></h1>
-          <p class="text-white/60 text-sm leading-relaxed max-w-md">ออก Memo • อนุมัติออนไลน์ • จ่ายเงิน • ติดตามใบเสร็จ • ทำรายงาน — ครบจบในระบบเดียว สำหรับ LOVE ISLAND CO., LTD. และ ANDAMAN SUNDAY CO., LTD.</p>
+        <div class="relative z-10 grid grid-cols-3 gap-4">
+          <div class="bg-white/10 backdrop-blur rounded-2xl p-4">
+            <div class="font-mono text-3xl font-bold">2</div>
+            <div class="text-xs text-white/70 mt-1 font-thai">บริษัท</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur rounded-2xl p-4">
+            <div class="font-mono text-3xl font-bold">14</div>
+            <div class="text-xs text-white/70 mt-1 font-thai">แผนก</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur rounded-2xl p-4">
+            <div class="font-mono text-3xl font-bold">9</div>
+            <div class="text-xs text-white/70 mt-1 font-thai">ขั้น Workflow</div>
+          </div>
         </div>
       </div>
-      <div class="relative grid grid-cols-3 gap-4 text-xs">
-        <div class="border-l-2 border-[#D9603F] pl-3"><div class="font-mono text-2xl">2</div><div class="text-white/50 mt-1">บริษัท</div></div>
-        <div class="border-l-2 border-white/20 pl-3"><div class="font-mono text-2xl">14</div><div class="text-white/50 mt-1">แผนก</div></div>
-        <div class="border-l-2 border-white/20 pl-3"><div class="font-mono text-2xl">9</div><div class="text-white/50 mt-1">ขั้น Workflow</div></div>
-      </div>
-    </div>
 
-    <!-- Right: Login form -->
-    <div class="flex items-center justify-center p-8 relative bg-[#F7F5EF]">
-      <div class="w-full max-w-sm">
-        <div class="lg:hidden flex items-center gap-3 mb-12">
-          <div class="w-10 h-10 rounded-lg bg-[#0F2540] text-white flex items-center justify-center font-bold">M</div>
-          <div class="font-semibold">MEMO</div>
-        </div>
+      <!-- Login form -->
+      <div class="lg:col-span-2 p-10 flex flex-col justify-center">
         <div class="font-thai mb-8">
-          <div class="text-xs uppercase tracking-widest text-[#D9603F] mb-2">เข้าสู่ระบบ</div>
-          <h2 class="text-3xl font-semibold text-[#0F2540]">ยินดีต้อนรับกลับ</h2>
-          <p class="text-sm text-[#4A5D75] mt-2">กรุณาเข้าสู่ระบบเพื่อใช้งาน</p>
+          <div class="text-xs uppercase tracking-widest text-[#5B3FE5] font-semibold mb-2">เข้าสู่ระบบ</div>
+          <h2 class="text-3xl font-extrabold text-[#1A1A2E]">ยินดีต้อนรับ <span class="text-[#5B3FE5]">กลับ</span></h2>
+          <p class="text-sm text-[#6B6B85] mt-2">กรุณาเข้าสู่ระบบเพื่อใช้งาน</p>
         </div>
         <form class="space-y-4" onsubmit="event.preventDefault(); login();">
           <div>
-            <label class="text-xs font-medium text-[#4A5D75] uppercase tracking-wide font-thai">อีเมล</label>
-            <input type="email" value="somchai@loveisland.co.th" class="input w-full mt-2">
+            <label class="text-xs font-semibold text-[#1A1A2E] uppercase tracking-wide font-thai">อีเมล</label>
+            <input type="email" value="somchai@loveisland.co.th" class="input-card w-full mt-2">
           </div>
           <div>
             <div class="flex justify-between items-center">
-              <label class="text-xs font-medium text-[#4A5D75] uppercase tracking-wide font-thai">รหัสผ่าน</label>
-              <a class="text-xs text-[#D9603F] hover:underline cursor-pointer font-thai">ลืมรหัสผ่าน?</a>
+              <label class="text-xs font-semibold text-[#1A1A2E] uppercase tracking-wide font-thai">รหัสผ่าน</label>
+              <a class="text-xs text-[#5B3FE5] font-semibold hover:underline cursor-pointer font-thai">ลืมรหัสผ่าน?</a>
             </div>
-            <input type="password" value="••••••••••" class="input w-full mt-2">
+            <input type="password" value="••••••••••" class="input-card w-full mt-2">
           </div>
-          <label class="flex items-center gap-2 text-sm text-[#4A5D75] font-thai cursor-pointer">
-            <input type="checkbox" class="rounded border-[#E8E3D6]" checked> จดจำการเข้าสู่ระบบ
+          <label class="flex items-center gap-2 text-sm text-[#6B6B85] font-thai cursor-pointer">
+            <input type="checkbox" class="rounded border-[#EBE5F7] text-[#5B3FE5]" checked> จดจำการเข้าสู่ระบบ
           </label>
-          <button type="submit" class="btn-primary w-full py-3 rounded-lg font-medium font-thai mt-2">เข้าสู่ระบบ</button>
+          <button type="submit" class="btn-lime w-full py-3.5 rounded-2xl font-thai mt-2">เข้าสู่ระบบ</button>
         </form>
-        <div class="mt-8 pt-6 border-t border-[#E8E3D6] text-xs text-[#8A99AE] flex justify-between font-thai">
-          <span>v 1.0.0 — MVP</span>
-          <span>© 2026 LOVE ISLAND Group</span>
+        <div class="mt-8 pt-6 border-t border-[#EBE5F7] text-xs text-[#A8A8C0] flex justify-between font-thai">
+          <span>v 2.0 — MVP</span>
+          <span>© 2026 LOVE ISLAND</span>
         </div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ===================== APP SHELL ===================== -->
+<!-- ========== APP SHELL ========== -->
 <div id="screen-app" class="screen">
-  <div class="flex min-h-screen">
+  <div class="min-h-screen p-4 bg-[#0E0E1A]">
+    <div class="canvas-bg rounded-[32px] min-h-[calc(100vh-32px)] overflow-hidden flex">
 
-    <!-- Sidebar -->
-    <aside class="w-64 bg-white border-r border-[#E8E3D6] flex flex-col fixed h-screen">
-      <div class="p-5 border-b border-[#E8E3D6] flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-[#0F2540] text-white flex items-center justify-center font-bold text-sm">M</div>
-        <div>
-          <div class="font-semibold text-sm">MEMO</div>
-          <div class="text-[10px] text-[#8A99AE] uppercase tracking-widest">Expense System</div>
-        </div>
-      </div>
+      <!-- Mini Sidebar -->
+      <aside class="w-[72px] bg-[#0E0E1A] py-5 flex flex-col items-center gap-2 rounded-l-[32px]">
+        <!-- Logo -->
+        <div class="w-11 h-11 rounded-2xl bg-[#C5F26A] flex items-center justify-center font-extrabold text-[#1A1A2E] text-lg mb-4">M</div>
 
-      <!-- Company switcher -->
-      <div class="p-4 border-b border-[#E8E3D6]">
-        <div class="text-[10px] text-[#8A99AE] uppercase tracking-widest mb-2 font-thai">บริษัทปัจจุบัน</div>
-        <button class="w-full flex items-center justify-between p-2 rounded-lg hover:bg-[#FBFAF6] border border-[#E8E3D6]">
-          <div class="flex items-center gap-2">
-            <div class="w-7 h-7 rounded bg-[#D9603F] text-white flex items-center justify-center text-xs font-mono font-bold">Lo</div>
-            <div class="text-left">
-              <div class="text-xs font-medium">LOVE ISLAND</div>
-              <div class="text-[10px] text-[#8A99AE]">CO., LTD.</div>
-            </div>
-          </div>
-          <i data-lucide="chevrons-up-down" class="w-3 h-3 text-[#8A99AE]"></i>
-        </button>
-      </div>
-
-      <!-- Nav -->
-      <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
-        <div class="text-[10px] text-[#8A99AE] uppercase tracking-widest px-3 py-2 font-thai">ภาพรวม</div>
-        <a class="nav-item active flex items-center gap-3 px-3 py-2 rounded-lg cursor-pointer text-sm font-thai" onclick="navigate('dashboard')">
-          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-          <span>Dashboard</span>
+        <a class="nav-icon active" data-page="dashboard" onclick="navigate('dashboard')">
+          <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+          <span class="nav-tooltip">Dashboard</span>
+        </a>
+        <a class="nav-icon" data-page="memos" onclick="navigate('memos')">
+          <i data-lucide="file-text" class="w-5 h-5"></i>
+          <span class="nav-badge">142</span>
+          <span class="nav-tooltip">Memo ทั้งหมด</span>
+        </a>
+        <a class="nav-icon" data-page="create-memo" onclick="navigate('create-memo')">
+          <i data-lucide="plus-circle" class="w-5 h-5"></i>
+          <span class="nav-tooltip">สร้าง Memo</span>
+        </a>
+        <a class="nav-icon" data-page="approvals" onclick="navigate('approvals')">
+          <i data-lucide="inbox" class="w-5 h-5"></i>
+          <span class="nav-badge" style="background: #FF5757">7</span>
+          <span class="nav-tooltip">กล่องอนุมัติ</span>
+        </a>
+        <a class="nav-icon" data-page="payments" onclick="navigate('payments')">
+          <i data-lucide="banknote" class="w-5 h-5"></i>
+          <span class="nav-badge" style="background: #FFB547; color: #1A1A2E">12</span>
+          <span class="nav-tooltip">การจ่ายเงิน</span>
+        </a>
+        <a class="nav-icon" onclick="showToast('ติดตามใบเสร็จ — coming soon')">
+          <i data-lucide="receipt" class="w-5 h-5"></i>
+          <span class="nav-tooltip">ติดตามใบเสร็จ</span>
         </a>
 
-        <div class="text-[10px] text-[#8A99AE] uppercase tracking-widest px-3 py-2 mt-4 font-thai">Memo</div>
-        <a class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg cursor-pointer text-sm font-thai" onclick="navigate('memos')">
-          <i data-lucide="file-text" class="w-4 h-4"></i>
-          <span>Memo ทั้งหมด</span>
-          <span class="ml-auto text-[10px] bg-[#F0EBDD] text-[#4A5D75] px-1.5 py-0.5 rounded font-mono">142</span>
+        <div class="flex-1"></div>
+
+        <a class="nav-icon" onclick="showToast('รายงาน — coming soon')">
+          <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+          <span class="nav-tooltip">รายงาน</span>
         </a>
-        <a class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg cursor-pointer text-sm font-thai" onclick="navigate('create-memo')">
-          <i data-lucide="plus-circle" class="w-4 h-4"></i>
-          <span>สร้าง Memo ใหม่</span>
-        </a>
-        <a class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg cursor-pointer text-sm font-thai" onclick="navigate('approvals')">
-          <i data-lucide="inbox" class="w-4 h-4"></i>
-          <span>กล่องอนุมัติ</span>
-          <span class="ml-auto text-[10px] bg-[#D9603F] text-white px-1.5 py-0.5 rounded font-mono">7</span>
+        <a class="nav-icon" data-page="master" onclick="navigate('master')">
+          <i data-lucide="database" class="w-5 h-5"></i>
+          <span class="nav-tooltip">Master Data</span>
         </a>
 
-        <div class="text-[10px] text-[#8A99AE] uppercase tracking-widest px-3 py-2 mt-4 font-thai">การเงิน</div>
-        <a class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg cursor-pointer text-sm font-thai" onclick="navigate('payments')">
-          <i data-lucide="banknote" class="w-4 h-4"></i>
-          <span>จ่ายเงิน</span>
-          <span class="ml-auto text-[10px] bg-[#F6ECCD] text-[#C8932A] px-1.5 py-0.5 rounded font-mono">12</span>
-        </a>
-        <a class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg cursor-pointer text-sm font-thai">
-          <i data-lucide="receipt" class="w-4 h-4"></i>
-          <span>ติดตามใบเสร็จ</span>
-        </a>
+        <!-- User profile + dropdown -->
+        <div class="relative mt-2">
+          <button onclick="toggleUserDropdown()" id="profile-avatar-btn" class="w-11 h-11 rounded-2xl av-gradient-2 text-white flex items-center justify-center text-xs font-bold cursor-pointer transition hover:scale-105">สจ</button>
 
-        <div class="text-[10px] text-[#8A99AE] uppercase tracking-widest px-3 py-2 mt-4 font-thai">ผู้ดูแลระบบ</div>
-        <a class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg cursor-pointer text-sm font-thai" onclick="navigate('master')">
-          <i data-lucide="database" class="w-4 h-4"></i>
-          <span>Master Data</span>
-        </a>
-        <a class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg cursor-pointer text-sm font-thai">
-          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
-          <span>รายงาน</span>
-        </a>
-      </nav>
-
-      <!-- User profile -->
-      <div class="p-3 border-t border-[#E8E3D6]">
-        <div class="flex items-center gap-3 p-2 rounded-lg hover:bg-[#FBFAF6] cursor-pointer">
-          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#D9603F] to-[#B84F32] text-white flex items-center justify-center text-xs font-semibold">SC</div>
-          <div class="flex-1 min-w-0">
-            <div class="text-sm font-medium truncate">สมชาย เจริญสุข</div>
-            <div class="text-[10px] text-[#8A99AE] truncate font-thai">Marketing Manager</div>
-          </div>
-          <i data-lucide="more-horizontal" class="w-4 h-4 text-[#8A99AE]"></i>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Main content -->
-    <div class="flex-1 ml-64">
-      <!-- Top bar -->
-      <header class="h-16 bg-white border-b border-[#E8E3D6] flex items-center px-8 sticky top-0 z-10">
-        <div class="flex items-center gap-2 text-sm">
-          <span class="text-[#8A99AE] font-thai" id="breadcrumb">Dashboard</span>
-        </div>
-        <div class="flex-1 max-w-md mx-8">
-          <div class="relative">
-            <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#8A99AE]"></i>
-            <input class="input w-full pl-10 bg-[#FBFAF6] border-transparent" placeholder="ค้นหา Memo, ผู้ขอ, supplier...">
-            <kbd class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-[#8A99AE] font-mono bg-white px-1.5 py-0.5 rounded border border-[#E8E3D6]">⌘K</kbd>
-          </div>
-        </div>
-        <div class="flex items-center gap-3 ml-auto">
-          <button class="btn-ghost p-2 rounded-lg relative">
-            <i data-lucide="bell" class="w-4 h-4"></i>
-            <span class="absolute top-1 right-1 w-2 h-2 bg-[#D9603F] rounded-full"></span>
-          </button>
-          <div class="w-px h-6 bg-[#E8E3D6]"></div>
-          <button onclick="navigate('create-memo')" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium font-thai flex items-center gap-2">
-            <i data-lucide="plus" class="w-4 h-4"></i>
-            สร้าง Memo
-          </button>
-        </div>
-      </header>
-
-      <!-- ===================== PAGES ===================== -->
-
-      <!-- DASHBOARD -->
-      <div id="page-dashboard" class="page active p-8">
-        <div class="mb-8 flex items-end justify-between">
-          <div>
-            <div class="text-xs uppercase tracking-widest text-[#D9603F] mb-2">Overview</div>
-            <h1 class="text-3xl font-semibold font-thai">สวัสดี, สมชาย 👋</h1>
-            <p class="text-sm text-[#4A5D75] mt-1 font-thai">นี่คือภาพรวมค่าใช้จ่ายของบริษัทประจำเดือน พฤษภาคม 2026</p>
-          </div>
-          <div class="flex gap-2">
-            <select class="input">
-              <option>พฤษภาคม 2026</option>
-              <option>เมษายน 2026</option>
-            </select>
-            <button class="btn-ghost px-3 py-2 rounded-lg border border-[#E8E3D6] text-sm font-thai flex items-center gap-2"><i data-lucide="download" class="w-4 h-4"></i>Export</button>
-          </div>
-        </div>
-
-        <!-- Stat cards -->
-        <div class="grid grid-cols-4 gap-4 mb-8">
-          <div class="stat-card bg-white rounded-xl p-5 border border-[#E8E3D6]">
-            <div class="flex items-center justify-between mb-3">
-              <div class="w-9 h-9 rounded-lg bg-[#DCE7F3] flex items-center justify-center"><i data-lucide="file-text" class="w-4 h-4 text-[#3A6FA0]"></i></div>
-              <span class="text-xs text-[#2D8F7C] font-mono">+12%</span>
+          <!-- Dropdown -->
+          <div id="user-dropdown" class="hidden absolute left-[60px] bottom-0 w-72 bg-white rounded-2xl shadow-2xl border border-[#EBE5F7] overflow-hidden z-50">
+            <div class="p-4 border-b border-[#EBE5F7] bg-gradient-to-br from-[#EBE3FF] to-white">
+              <div class="text-[10px] text-[#5B3FE5] uppercase tracking-widest font-bold font-thai">เข้าสู่ระบบเป็น</div>
+              <div id="dropdown-current-name" class="text-sm font-bold mt-1 font-thai">สมชาย เจริญสุข</div>
+              <div id="dropdown-current-email" class="text-[10px] text-[#6B6B85] font-mono mt-0.5">somchai@loveisland.co.th</div>
             </div>
-            <div class="text-3xl font-semibold font-mono">142</div>
-            <div class="text-xs text-[#4A5D75] mt-1 font-thai">Memo ทั้งหมดเดือนนี้</div>
-          </div>
-          <div class="stat-card bg-white rounded-xl p-5 border border-[#E8E3D6]">
-            <div class="flex items-center justify-between mb-3">
-              <div class="w-9 h-9 rounded-lg bg-[#FBE5DC] flex items-center justify-center"><i data-lucide="clock" class="w-4 h-4 text-[#D9603F]"></i></div>
-              <span class="text-xs text-[#D9603F] font-mono">7 รอ</span>
-            </div>
-            <div class="text-3xl font-semibold font-mono">23</div>
-            <div class="text-xs text-[#4A5D75] mt-1 font-thai">รออนุมัติ</div>
-          </div>
-          <div class="stat-card bg-white rounded-xl p-5 border border-[#E8E3D6]">
-            <div class="flex items-center justify-between mb-3">
-              <div class="w-9 h-9 rounded-lg bg-[#F6ECCD] flex items-center justify-center"><i data-lucide="banknote" class="w-4 h-4 text-[#C8932A]"></i></div>
-              <span class="text-xs text-[#C8932A] font-mono">12 รายการ</span>
-            </div>
-            <div class="text-3xl font-semibold font-mono">฿485K</div>
-            <div class="text-xs text-[#4A5D75] mt-1 font-thai">รอจ่ายเงิน</div>
-          </div>
-          <div class="stat-card bg-white rounded-xl p-5 border border-[#E8E3D6]">
-            <div class="flex items-center justify-between mb-3">
-              <div class="w-9 h-9 rounded-lg bg-[#DDF0EB] flex items-center justify-center"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#2D8F7C]"></i></div>
-              <span class="text-xs text-[#2D8F7C] font-mono">+8%</span>
-            </div>
-            <div class="text-3xl font-semibold font-mono">฿2.8M</div>
-            <div class="text-xs text-[#4A5D75] mt-1 font-thai">ค่าใช้จ่ายรวมเดือนนี้</div>
-          </div>
-        </div>
 
-        <div class="grid grid-cols-3 gap-4 mb-8">
-          <!-- Chart 1 -->
-          <div class="col-span-2 bg-white rounded-xl p-6 border border-[#E8E3D6]">
-            <div class="flex items-center justify-between mb-6">
-              <div>
-                <h3 class="font-semibold font-thai">ค่าใช้จ่ายรายวัน</h3>
-                <p class="text-xs text-[#8A99AE] mt-1 font-thai">30 วันที่ผ่านมา</p>
-              </div>
-              <div class="flex gap-2 text-xs">
-                <span class="flex items-center gap-1 font-thai"><span class="w-2 h-2 rounded bg-[#0F2540]"></span>LOVE ISLAND</span>
-                <span class="flex items-center gap-1 font-thai"><span class="w-2 h-2 rounded bg-[#D9603F]"></span>ANDAMAN SUNDAY</span>
-              </div>
+            <div class="p-2">
+              <div class="text-[10px] text-[#6B6B85] uppercase tracking-widest px-2 py-1.5 font-bold font-thai">🎭 สลับ Role (Demo)</div>
+              <button onclick="switchUser('requester')" class="w-full text-left px-2 py-2 rounded-xl hover:bg-[#F8F5FF] flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full av-gradient-1 text-white flex items-center justify-center text-[10px] font-bold">วส</span>
+                <div class="flex-1 min-w-0">
+                  <div class="text-xs font-semibold font-thai">วิภา สวัสดี</div>
+                  <div class="text-[10px] text-[#6B6B85]">Requester · Marketing</div>
+                </div>
+              </button>
+              <button onclick="switchUser('manager')" class="w-full text-left px-2 py-2 rounded-xl hover:bg-[#F8F5FF] flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full av-gradient-2 text-white flex items-center justify-center text-[10px] font-bold">สจ</span>
+                <div class="flex-1 min-w-0">
+                  <div class="text-xs font-semibold font-thai">สมชาย เจริญสุข</div>
+                  <div class="text-[10px] text-[#6B6B85]">Manager · Marketing</div>
+                </div>
+              </button>
+              <button onclick="switchUser('accounting')" class="w-full text-left px-2 py-2 rounded-xl hover:bg-[#F8F5FF] flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full av-gradient-1 text-white flex items-center justify-center text-[10px] font-bold">รข</span>
+                <div class="flex-1 min-w-0">
+                  <div class="text-xs font-semibold font-thai">รัตนา ขจรกิตติ</div>
+                  <div class="text-[10px] text-[#6B6B85]">Accounting</div>
+                </div>
+              </button>
+              <button onclick="switchUser('director')" class="w-full text-left px-2 py-2 rounded-xl hover:bg-[#F8F5FF] flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full av-gradient-3 text-white flex items-center justify-center text-[10px] font-bold">ปว</span>
+                <div class="flex-1 min-w-0">
+                  <div class="text-xs font-semibold font-thai">ประสิทธิ์ วัฒนกุล</div>
+                  <div class="text-[10px] text-[#6B6B85]">Director</div>
+                </div>
+              </button>
+              <button onclick="switchUser('admin')" class="w-full text-left px-2 py-2 rounded-xl hover:bg-[#F8F5FF] flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full av-gradient-5 text-white flex items-center justify-center text-[10px] font-bold">ธอ</span>
+                <div class="flex-1 min-w-0">
+                  <div class="text-xs font-semibold font-thai">ธนากร อภิชาติ</div>
+                  <div class="text-[10px] text-[#6B6B85]">Admin · IT</div>
+                </div>
+              </button>
             </div>
-            <!-- Fake chart -->
-            <svg viewBox="0 0 600 200" class="w-full h-48">
-              <defs>
-                <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#0F2540" stop-opacity=".3"/>
-                  <stop offset="100%" stop-color="#0F2540" stop-opacity="0"/>
-                </linearGradient>
-                <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#D9603F" stop-opacity=".3"/>
-                  <stop offset="100%" stop-color="#D9603F" stop-opacity="0"/>
-                </linearGradient>
-              </defs>
-              <path d="M0,140 C40,120 80,160 120,130 C160,100 200,150 240,110 C280,70 320,100 360,80 C400,60 440,90 480,70 C520,50 560,80 600,60 L600,200 L0,200 Z" fill="url(#g1)"/>
-              <path d="M0,140 C40,120 80,160 120,130 C160,100 200,150 240,110 C280,70 320,100 360,80 C400,60 440,90 480,70 C520,50 560,80 600,60" fill="none" stroke="#0F2540" stroke-width="2"/>
-              <path d="M0,170 C40,165 80,175 120,160 C160,145 200,170 240,155 C280,140 320,160 360,145 C400,130 440,155 480,140 C520,125 560,145 600,130 L600,200 L0,200 Z" fill="url(#g2)"/>
-              <path d="M0,170 C40,165 80,175 120,160 C160,145 200,170 240,155 C280,140 320,160 360,145 C400,130 440,155 480,140 C520,125 560,145 600,130" fill="none" stroke="#D9603F" stroke-width="2"/>
-            </svg>
-            <div class="flex justify-between text-[10px] text-[#8A99AE] font-mono mt-2">
-              <span>1 พ.ค.</span><span>8 พ.ค.</span><span>15 พ.ค.</span><span>22 พ.ค.</span><span>30 พ.ค.</span>
-            </div>
-          </div>
 
-          <!-- Chart 2: by category -->
-          <div class="bg-white rounded-xl p-6 border border-[#E8E3D6]">
-            <h3 class="font-semibold font-thai mb-1">ค่าใช้จ่ายตามหมวด</h3>
-            <p class="text-xs text-[#8A99AE] font-thai mb-5">5 อันดับสูงสุด</p>
-            <div class="space-y-3">
-              <div>
-                <div class="flex justify-between text-xs mb-1"><span class="font-thai">Boat Expense</span><span class="font-mono font-medium">฿820K</span></div>
-                <div class="h-1.5 bg-[#F0EBDD] rounded-full overflow-hidden"><div class="h-full bg-[#0F2540]" style="width:90%"></div></div>
-              </div>
-              <div>
-                <div class="flex justify-between text-xs mb-1"><span class="font-thai">Marketing</span><span class="font-mono font-medium">฿540K</span></div>
-                <div class="h-1.5 bg-[#F0EBDD] rounded-full overflow-hidden"><div class="h-full bg-[#D9603F]" style="width:62%"></div></div>
-              </div>
-              <div>
-                <div class="flex justify-between text-xs mb-1"><span class="font-thai">Fuel</span><span class="font-mono font-medium">฿410K</span></div>
-                <div class="h-1.5 bg-[#F0EBDD] rounded-full overflow-hidden"><div class="h-full bg-[#2D8F7C]" style="width:48%"></div></div>
-              </div>
-              <div>
-                <div class="flex justify-between text-xs mb-1"><span class="font-thai">Repair & Maintenance</span><span class="font-mono font-medium">฿385K</span></div>
-                <div class="h-1.5 bg-[#F0EBDD] rounded-full overflow-hidden"><div class="h-full bg-[#3A6FA0]" style="width:42%"></div></div>
-              </div>
-              <div>
-                <div class="flex justify-between text-xs mb-1"><span class="font-thai">Staff Welfare</span><span class="font-mono font-medium">฿245K</span></div>
-                <div class="h-1.5 bg-[#F0EBDD] rounded-full overflow-hidden"><div class="h-full bg-[#6B5B95]" style="width:28%"></div></div>
-              </div>
+            <div class="border-t border-[#EBE5F7] p-1">
+              <button class="w-full text-left px-3 py-2 rounded-xl hover:bg-[#F8F5FF] flex items-center gap-2 text-sm font-thai">
+                <i data-lucide="user" class="w-4 h-4 text-[#6B6B85]"></i>โปรไฟล์
+              </button>
+              <button class="w-full text-left px-3 py-2 rounded-xl hover:bg-[#F8F5FF] flex items-center gap-2 text-sm font-thai">
+                <i data-lucide="settings" class="w-4 h-4 text-[#6B6B85]"></i>การตั้งค่า
+              </button>
+            </div>
+
+            <div class="border-t border-[#EBE5F7] p-1">
+              <button onclick="logout()" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[#FFE0E0] flex items-center gap-2 text-sm font-bold text-[#FF5757] font-thai">
+                <i data-lucide="log-out" class="w-4 h-4"></i>ออกจากระบบ
+              </button>
             </div>
           </div>
         </div>
+      </aside>
 
-        <!-- Recent activity table -->
-        <div class="bg-white rounded-xl border border-[#E8E3D6] overflow-hidden">
-          <div class="px-6 py-4 border-b border-[#E8E3D6] flex items-center justify-between">
-            <h3 class="font-semibold font-thai">Memo ล่าสุด</h3>
-            <a class="text-xs text-[#D9603F] hover:underline cursor-pointer font-thai" onclick="navigate('memos')">ดูทั้งหมด →</a>
-          </div>
-          <table class="w-full text-sm">
-            <thead class="bg-[#FBFAF6] text-[10px] uppercase tracking-widest text-[#8A99AE]">
-              <tr><th class="text-left px-6 py-3">Memo No</th><th class="text-left py-3 font-thai">เรื่อง</th><th class="text-left py-3 font-thai">ผู้ขอ</th><th class="text-right py-3 font-thai">ยอดรวม</th><th class="text-left py-3 font-thai">สถานะ</th><th class="px-6"></th></tr>
-            </thead>
-            <tbody>
-              <tr class="table-row border-t border-[#E8E3D6] cursor-pointer" onclick="navigate('memo-detail')">
-                <td class="px-6 py-3.5 font-mono text-xs font-medium">Lo-MKT-2026-05-012</td>
-                <td class="py-3.5 font-thai">ค่าโฆษณา Facebook Ads เดือนพฤษภาคม</td>
-                <td class="py-3.5 font-thai text-[#4A5D75]">วิภา ส.</td>
-                <td class="py-3.5 text-right font-mono font-medium">฿45,000</td>
-                <td class="py-3.5"><span class="badge st-submitted"><span class="badge-dot bg-[#3A6FA0]"></span>Submitted</span></td>
-                <td class="px-6"><i data-lucide="chevron-right" class="w-4 h-4 text-[#8A99AE]"></i></td>
-              </tr>
-              <tr class="table-row border-t border-[#E8E3D6] cursor-pointer">
-                <td class="px-6 py-3.5 font-mono text-xs font-medium">Lo-PKT-2026-05-008</td>
-                <td class="py-3.5 font-thai">ค่าซ่อมเรือ Speed Boat #3</td>
-                <td class="py-3.5 font-thai text-[#4A5D75]">ปิยะ ม.</td>
-                <td class="py-3.5 text-right font-mono font-medium">฿128,500</td>
-                <td class="py-3.5"><span class="badge st-director"><span class="badge-dot bg-[#2D8F7C]"></span>Director Approved</span></td>
-                <td class="px-6"><i data-lucide="chevron-right" class="w-4 h-4 text-[#8A99AE]"></i></td>
-              </tr>
-              <tr class="table-row border-t border-[#E8E3D6] cursor-pointer">
-                <td class="px-6 py-3.5 font-mono text-xs font-medium">AS-SA-2026-05-005</td>
-                <td class="py-3.5 font-thai">ค่าคอมมิชชั่นเอเย่นต์ทัวร์</td>
-                <td class="py-3.5 font-thai text-[#4A5D75]">ณัฐ ภ.</td>
-                <td class="py-3.5 text-right font-mono font-medium">฿82,300</td>
-                <td class="py-3.5"><span class="badge st-paid"><span class="badge-dot bg-[#2D8F7C]"></span>Paid</span></td>
-                <td class="px-6"><i data-lucide="chevron-right" class="w-4 h-4 text-[#8A99AE]"></i></td>
-              </tr>
-              <tr class="table-row border-t border-[#E8E3D6] cursor-pointer">
-                <td class="px-6 py-3.5 font-mono text-xs font-medium">Lo-ACC-2026-05-003</td>
-                <td class="py-3.5 font-thai">ค่าธรรมเนียมที่ปรึกษาภาษี Q2</td>
-                <td class="py-3.5 font-thai text-[#4A5D75]">รัตนา ข.</td>
-                <td class="py-3.5 text-right font-mono font-medium">฿35,000</td>
-                <td class="py-3.5"><span class="badge st-waiting"><span class="badge-dot bg-[#C8932A]"></span>Waiting Receipt</span></td>
-                <td class="px-6"><i data-lucide="chevron-right" class="w-4 h-4 text-[#8A99AE]"></i></td>
-              </tr>
-              <tr class="table-row border-t border-[#E8E3D6] cursor-pointer">
-                <td class="px-6 py-3.5 font-mono text-xs font-medium">Lo-HR-2026-05-002</td>
-                <td class="py-3.5 font-thai">ค่าจัดงานเลี้ยงสังสรรค์พนักงาน</td>
-                <td class="py-3.5 font-thai text-[#4A5D75]">มาลี ท.</td>
-                <td class="py-3.5 text-right font-mono font-medium">฿58,000</td>
-                <td class="py-3.5"><span class="badge st-revision"><span class="badge-dot bg-[#D9603F]"></span>Need Revision</span></td>
-                <td class="px-6"><i data-lucide="chevron-right" class="w-4 h-4 text-[#8A99AE]"></i></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- MEMO LIST -->
-      <div id="page-memos" class="page p-8">
-        <div class="mb-6 flex items-end justify-between">
-          <div>
-            <div class="text-xs uppercase tracking-widest text-[#D9603F] mb-2">Memo Management</div>
-            <h1 class="text-3xl font-semibold font-thai">Memo ทั้งหมด</h1>
-            <p class="text-sm text-[#4A5D75] mt-1 font-thai">รายการ Memo ค่าใช้จ่ายทั้งหมดในระบบ</p>
-          </div>
-          <button onclick="navigate('create-memo')" class="btn-primary px-4 py-2.5 rounded-lg text-sm font-medium font-thai flex items-center gap-2">
-            <i data-lucide="plus" class="w-4 h-4"></i>สร้าง Memo ใหม่
-          </button>
-        </div>
-
-        <!-- Filters -->
-        <div class="bg-white rounded-xl border border-[#E8E3D6] p-4 mb-4">
-          <div class="grid grid-cols-6 gap-3">
-            <div class="relative col-span-2">
-              <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#8A99AE]"></i>
-              <input class="input w-full pl-10" placeholder="ค้นหาเลข Memo, เรื่อง, ผู้ขอ...">
-            </div>
-            <select class="input"><option>ทุกบริษัท</option><option>LOVE ISLAND</option><option>ANDAMAN SUNDAY</option></select>
-            <select class="input"><option>ทุกแผนก</option><option>Marketing</option><option>Accounting</option></select>
-            <select class="input"><option>ทุกสถานะ</option><option>Draft</option><option>Submitted</option><option>Paid</option></select>
-            <select class="input"><option>30 วันล่าสุด</option><option>เดือนนี้</option><option>ไตรมาสนี้</option></select>
-          </div>
-        </div>
-
-        <!-- Stats strip -->
-        <div class="flex gap-2 mb-4 scroll-x overflow-x-auto pb-2">
-          <button class="bg-[#0F2540] text-white px-4 py-2 rounded-lg text-xs font-medium font-thai whitespace-nowrap">ทั้งหมด <span class="ml-2 font-mono opacity-70">142</span></button>
-          <button class="bg-white border border-[#E8E3D6] px-4 py-2 rounded-lg text-xs font-medium font-thai whitespace-nowrap">Draft <span class="ml-2 font-mono text-[#8A99AE]">8</span></button>
-          <button class="bg-white border border-[#E8E3D6] px-4 py-2 rounded-lg text-xs font-medium font-thai whitespace-nowrap">รออนุมัติ <span class="ml-2 font-mono text-[#3A6FA0]">23</span></button>
-          <button class="bg-white border border-[#E8E3D6] px-4 py-2 rounded-lg text-xs font-medium font-thai whitespace-nowrap">รอจ่ายเงิน <span class="ml-2 font-mono text-[#C8932A]">12</span></button>
-          <button class="bg-white border border-[#E8E3D6] px-4 py-2 rounded-lg text-xs font-medium font-thai whitespace-nowrap">รอใบเสร็จ <span class="ml-2 font-mono text-[#C8932A]">15</span></button>
-          <button class="bg-white border border-[#E8E3D6] px-4 py-2 rounded-lg text-xs font-medium font-thai whitespace-nowrap">ปิดแล้ว <span class="ml-2 font-mono text-[#2D8F7C]">78</span></button>
-          <button class="bg-white border border-[#E8E3D6] px-4 py-2 rounded-lg text-xs font-medium font-thai whitespace-nowrap">Need Revision <span class="ml-2 font-mono text-[#D9603F]">4</span></button>
-          <button class="bg-white border border-[#E8E3D6] px-4 py-2 rounded-lg text-xs font-medium font-thai whitespace-nowrap">Rejected <span class="ml-2 font-mono text-[#B84545]">2</span></button>
-        </div>
-
-        <!-- Table -->
-        <div class="bg-white rounded-xl border border-[#E8E3D6] overflow-hidden">
-          <table class="w-full text-sm">
-            <thead class="bg-[#FBFAF6] text-[10px] uppercase tracking-widest text-[#8A99AE]">
-              <tr>
-                <th class="text-left px-6 py-3"><input type="checkbox"></th>
-                <th class="text-left py-3">Memo No</th>
-                <th class="text-left py-3 font-thai">วันที่</th>
-                <th class="text-left py-3 font-thai">เรื่อง / ผู้ขอ</th>
-                <th class="text-left py-3 font-thai">แผนก</th>
-                <th class="text-right py-3 font-thai">ยอดสุทธิ</th>
-                <th class="text-left py-3 font-thai">สถานะ</th>
-                <th class="text-left py-3 font-thai">กำหนดจ่าย</th>
-                <th class="px-6"></th>
-              </tr>
-            </thead>
-            <tbody id="memo-table-body"></tbody>
-          </table>
-          <div class="px-6 py-4 border-t border-[#E8E3D6] flex items-center justify-between text-xs text-[#4A5D75] font-thai">
-            <div>แสดง 1–10 จาก 142 รายการ</div>
-            <div class="flex gap-1">
-              <button class="btn-ghost px-3 py-1.5 rounded border border-[#E8E3D6]">‹</button>
-              <button class="btn-primary px-3 py-1.5 rounded">1</button>
-              <button class="btn-ghost px-3 py-1.5 rounded border border-[#E8E3D6]">2</button>
-              <button class="btn-ghost px-3 py-1.5 rounded border border-[#E8E3D6]">3</button>
-              <button class="btn-ghost px-3 py-1.5 rounded border border-[#E8E3D6]">…</button>
-              <button class="btn-ghost px-3 py-1.5 rounded border border-[#E8E3D6]">15</button>
-              <button class="btn-ghost px-3 py-1.5 rounded border border-[#E8E3D6]">›</button>
+      <!-- Main content -->
+      <div class="flex-1 overflow-hidden">
+        <!-- Top bar -->
+        <header class="h-20 px-8 flex items-center gap-4">
+          <div class="flex-1 max-w-md">
+            <div class="relative">
+              <button class="absolute left-1.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#1A1A2E] text-white flex items-center justify-center">
+                <i data-lucide="search" class="w-4 h-4"></i>
+              </button>
+              <input class="input-pill w-full pl-14 pr-4" placeholder="ค้นหา Memo, ผู้ขอ, supplier...">
             </div>
           </div>
-        </div>
-      </div>
+          <div class="flex-1"></div>
+          <div class="flex items-center gap-3">
+            <button class="btn-circle bg-white border border-[#EBE5F7] relative">
+              <i data-lucide="bell" class="w-4 h-4 text-[#1A1A2E]"></i>
+              <span class="absolute top-1 right-1 w-2 h-2 bg-[#FF5757] rounded-full"></span>
+            </button>
+            <button onclick="navigate('create-memo')" class="btn-purple px-5 py-2.5 rounded-full text-sm flex items-center gap-2 font-thai">
+              <i data-lucide="plus" class="w-4 h-4"></i>สร้าง Memo
+            </button>
+          </div>
+        </header>
 
-      <!-- CREATE MEMO -->
-      <div id="page-create-memo" class="page p-8">
-        <div class="max-w-5xl">
+        <!-- ====== PAGES ====== -->
+        <div class="px-8 pb-8">
+
+        <!-- DASHBOARD -->
+        <div id="page-dashboard" class="page active">
           <div class="mb-6 flex items-end justify-between">
             <div>
-              <a class="text-xs text-[#8A99AE] hover:text-[#0F2540] cursor-pointer flex items-center gap-1 font-thai" onclick="navigate('memos')">
-                <i data-lucide="arrow-left" class="w-3 h-3"></i>กลับไปหน้า Memo ทั้งหมด
-              </a>
-              <h1 class="text-3xl font-semibold font-thai mt-2">สร้าง Memo ใหม่</h1>
-              <div class="flex items-center gap-3 mt-2">
-                <span class="text-sm text-[#4A5D75] font-thai">เลข Memo จะถูกสร้างอัตโนมัติ:</span>
-                <span class="font-mono text-sm font-medium bg-[#F7F5EF] px-3 py-1 rounded border border-[#E8E3D6]">Lo-MKT-2026-05-013</span>
-                <span class="badge st-draft"><span class="badge-dot bg-[#8A99AE]"></span>Draft</span>
-              </div>
+              <h1 class="text-4xl font-extrabold font-thai">สวัสดี <span class="text-[#5B3FE5]">สมชาย</span> 👋</h1>
+              <p class="text-sm text-[#6B6B85] mt-1.5 font-thai">ภาพรวมค่าใช้จ่ายเดือนพฤษภาคม 2026</p>
             </div>
             <div class="flex gap-2">
-              <button class="btn-ghost px-4 py-2 rounded-lg border border-[#E8E3D6] text-sm font-medium font-thai">ยกเลิก</button>
-              <button class="btn-ghost px-4 py-2 rounded-lg border border-[#E8E3D6] text-sm font-medium font-thai">บันทึก Draft</button>
-              <button class="btn-accent px-4 py-2 rounded-lg text-sm font-medium font-thai flex items-center gap-2">
-                <i data-lucide="send" class="w-4 h-4"></i>ส่งขออนุมัติ
-              </button>
+              <select class="input-pill bg-white"><option>พฤษภาคม 2026</option><option>เมษายน 2026</option></select>
+              <button class="btn-dark px-4 py-2.5 rounded-full text-sm flex items-center gap-2 font-thai"><i data-lucide="download" class="w-4 h-4"></i>Export</button>
             </div>
           </div>
 
-          <!-- Section 1: Header -->
-          <div class="bg-white rounded-xl border border-[#E8E3D6] mb-4">
-            <div class="px-6 py-4 border-b border-[#E8E3D6] flex items-center gap-3">
-              <div class="w-7 h-7 rounded-full bg-[#0F2540] text-white flex items-center justify-center text-xs font-mono">1</div>
-              <h3 class="font-semibold font-thai">ข้อมูลหัว Memo</h3>
+          <!-- Stat cards row -->
+          <div class="grid grid-cols-4 gap-4 mb-5">
+            <div class="stat-card">
+              <div class="flex justify-between items-center mb-3">
+                <span class="text-xs text-[#6B6B85] font-semibold font-thai">Memo เดือนนี้</span>
+                <span class="badge bg-[#EBE3FF] text-[#5B3FE5] font-mono">+12%</span>
+              </div>
+              <div class="text-4xl font-extrabold font-mono">142</div>
+              <div class="text-xs text-[#A8A8C0] mt-2 font-thai">ทั้งหมด · 2 บริษัท</div>
             </div>
-            <div class="p-6 grid grid-cols-2 gap-5">
-              <div>
-                <label class="text-xs font-medium text-[#4A5D75] uppercase tracking-wide font-thai">บริษัท *</label>
-                <select class="input w-full mt-2"><option>LOVE ISLAND CO., LTD. (Lo)</option><option>ANDAMAN SUNDAY CO., LTD. (AS)</option></select>
+            <div class="stat-card">
+              <div class="flex justify-between items-center mb-3">
+                <span class="text-xs text-[#6B6B85] font-semibold font-thai">รออนุมัติ</span>
+                <span class="badge bg-[#FFE0E0] text-[#FF5757] font-mono">7 ด่วน</span>
               </div>
-              <div>
-                <label class="text-xs font-medium text-[#4A5D75] uppercase tracking-wide font-thai">แผนก *</label>
-                <select class="input w-full mt-2"><option>MARKETING (MKT)</option><option>ACCOUNTING & FINANCE (ACC)</option></select>
+              <div class="text-4xl font-extrabold font-mono">23</div>
+              <div class="text-xs text-[#A8A8C0] mt-2 font-thai">ใน 3 ขั้นการอนุมัติ</div>
+            </div>
+            <div class="stat-card">
+              <div class="flex justify-between items-center mb-3">
+                <span class="text-xs text-[#6B6B85] font-semibold font-thai">รอจ่ายเงิน</span>
+                <span class="badge bg-[#FFF2DC] text-[#B27A2A] font-mono">12 ราย</span>
               </div>
-              <div>
-                <label class="text-xs font-medium text-[#4A5D75] uppercase tracking-wide font-thai">วันที่ Memo *</label>
-                <input type="date" class="input w-full mt-2" value="2026-05-06">
+              <div class="text-4xl font-extrabold font-mono">฿485K</div>
+              <div class="text-xs text-[#A8A8C0] mt-2 font-thai">จ่ายภายใน 7 วัน</div>
+            </div>
+            <div class="stat-card">
+              <div class="flex justify-between items-center mb-3">
+                <span class="text-xs text-[#6B6B85] font-semibold font-thai">ค่าใช้จ่ายรวม</span>
+                <span class="badge bg-[#DCFAE6] text-[#1F8B4F] font-mono">+8%</span>
               </div>
-              <div>
-                <label class="text-xs font-medium text-[#4A5D75] uppercase tracking-wide font-thai">วันที่ต้องการใช้เงิน *</label>
-                <input type="date" class="input w-full mt-2" value="2026-05-15">
+              <div class="text-4xl font-extrabold font-mono">฿2.8M</div>
+              <div class="text-xs text-[#A8A8C0] mt-2 font-thai">เทียบกับเดือนที่แล้ว</div>
+            </div>
+          </div>
+
+          <!-- Hero chart + categories + sales goal -->
+          <div class="grid grid-cols-3 gap-4 mb-5">
+            <!-- Hero purple chart -->
+            <div class="col-span-2 hero-purple p-6 relative">
+              <div class="relative z-10">
+                <div class="flex items-start justify-between mb-1">
+                  <div>
+                    <div class="text-xs text-white/70 font-semibold font-thai">ค่าใช้จ่ายรายวัน</div>
+                    <div class="text-2xl font-extrabold mt-1">เป้าหมายเดือน <span class="text-[#C5F26A]">฿3.0M</span></div>
+                  </div>
+                  <button class="btn-circle bg-white/10 backdrop-blur"><i data-lucide="more-horizontal" class="w-4 h-4 text-white"></i></button>
+                </div>
+
+                <!-- Chart -->
+                <svg viewBox="0 0 600 200" class="w-full h-44 mt-4">
+                  <defs>
+                    <linearGradient id="lineG" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#C5F26A" stop-opacity=".5"/>
+                      <stop offset="100%" stop-color="#C5F26A" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M0,140 C40,120 80,160 120,130 C160,100 200,150 240,110 C280,70 320,100 360,80 C400,60 440,90 480,70 C520,50 560,80 600,60 L600,200 L0,200 Z" fill="url(#lineG)"/>
+                  <path d="M0,140 C40,120 80,160 120,130 C160,100 200,150 240,110 C280,70 320,100 360,80 C400,60 440,90 480,70 C520,50 560,80 600,60" fill="none" stroke="#C5F26A" stroke-width="3"/>
+                  <circle cx="360" cy="80" r="6" fill="#C5F26A"/>
+                  <circle cx="360" cy="80" r="12" fill="#C5F26A" opacity=".3"/>
+                </svg>
+
+                <!-- Tooltip card -->
+                <div class="absolute top-32 left-1/2 -translate-x-1/2 bg-white rounded-2xl px-4 py-3 shadow-2xl">
+                  <div class="text-[10px] text-[#6B6B85] font-thai">15 พ.ค. 2026</div>
+                  <div class="text-lg font-extrabold text-[#1A1A2E] font-mono">฿128,500</div>
+                  <span class="badge bg-[#DCFAE6] text-[#1F8B4F]">+15%</span>
+                </div>
+
+                <div class="flex justify-between text-[10px] text-white/50 font-mono mt-2">
+                  <span>1 พ.ค.</span><span>8 พ.ค.</span><span>15 พ.ค.</span><span>22 พ.ค.</span><span>30 พ.ค.</span>
+                </div>
               </div>
-              <div class="col-span-2">
-                <label class="text-xs font-medium text-[#4A5D75] uppercase tracking-wide font-thai">เรื่อง *</label>
-                <input class="input w-full mt-2" value="ค่าโฆษณา Facebook Ads เดือนพฤษภาคม">
+            </div>
+
+            <!-- Categories -->
+            <div class="bg-white rounded-3xl p-6">
+              <div class="flex justify-between items-center mb-1">
+                <div>
+                  <h3 class="font-bold font-thai">ค่าใช้จ่ายตามหมวด</h3>
+                  <p class="text-xs text-[#6B6B85] font-thai">5 อันดับสูงสุด</p>
+                </div>
+                <button class="btn-circle bg-[#F8F5FF]"><i data-lucide="more-horizontal" class="w-4 h-4 text-[#6B6B85]"></i></button>
               </div>
-              <div class="col-span-2">
-                <label class="text-xs font-medium text-[#4A5D75] uppercase tracking-wide font-thai">วัตถุประสงค์</label>
-                <textarea class="input w-full mt-2" rows="3">ขออนุมัติเบิกค่าโฆษณา Facebook Ads สำหรับโปรโมต High Season package เดือนพฤษภาคม โดยมีเป้าหมายเพิ่มยอดจองทัวร์ 25%</textarea>
+              <div class="space-y-3 mt-5">
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5"><span class="font-thai font-semibold">Boat Expense</span><span class="font-mono font-bold">฿820K</span></div>
+                  <div class="h-2 bg-[#F0EEF7] rounded-full overflow-hidden"><div class="h-full bg-[#5B3FE5] rounded-full" style="width:90%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5"><span class="font-thai font-semibold">Marketing</span><span class="font-mono font-bold">฿540K</span></div>
+                  <div class="h-2 bg-[#F0EEF7] rounded-full overflow-hidden"><div class="h-full bg-[#C5F26A] rounded-full" style="width:62%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5"><span class="font-thai font-semibold">Fuel</span><span class="font-mono font-bold">฿410K</span></div>
+                  <div class="h-2 bg-[#F0EEF7] rounded-full overflow-hidden"><div class="h-full bg-[#FF8585] rounded-full" style="width:48%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5"><span class="font-thai font-semibold">Repair</span><span class="font-mono font-bold">฿385K</span></div>
+                  <div class="h-2 bg-[#F0EEF7] rounded-full overflow-hidden"><div class="h-full bg-[#4A7BFF] rounded-full" style="width:42%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5"><span class="font-thai font-semibold">Staff Welfare</span><span class="font-mono font-bold">฿245K</span></div>
+                  <div class="h-2 bg-[#F0EEF7] rounded-full overflow-hidden"><div class="h-full bg-[#FFB547] rounded-full" style="width:28%"></div></div>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Section 2: Items -->
-          <div class="bg-white rounded-xl border border-[#E8E3D6] mb-4">
-            <div class="px-6 py-4 border-b border-[#E8E3D6] flex items-center justify-between">
-              <div class="flex items-center gap-3">
-                <div class="w-7 h-7 rounded-full bg-[#0F2540] text-white flex items-center justify-center text-xs font-mono">2</div>
-                <h3 class="font-semibold font-thai">รายการค่าใช้จ่าย</h3>
+          <!-- Recent memo + sidebar info -->
+          <div class="grid grid-cols-3 gap-4">
+            <div class="col-span-2 bg-white rounded-3xl overflow-hidden">
+              <div class="px-6 py-5 flex items-center justify-between">
+                <div>
+                  <h3 class="font-bold font-thai">Memo ล่าสุด</h3>
+                  <p class="text-xs text-[#6B6B85] font-thai mt-0.5">5 รายการล่าสุดในระบบ</p>
+                </div>
+                <a class="text-xs text-[#5B3FE5] font-bold hover:underline cursor-pointer font-thai" onclick="navigate('memos')">ดูทั้งหมด →</a>
               </div>
-              <button class="btn-ghost px-3 py-1.5 rounded-lg border border-[#E8E3D6] text-xs font-medium font-thai flex items-center gap-2">
-                <i data-lucide="plus" class="w-3 h-3"></i>เพิ่มรายการ
-              </button>
-            </div>
-            <div class="overflow-x-auto">
               <table class="w-full text-sm">
-                <thead class="bg-[#FBFAF6] text-[10px] uppercase tracking-widest text-[#8A99AE]">
-                  <tr>
-                    <th class="text-left px-4 py-3 w-10">#</th>
-                    <th class="text-left py-3 font-thai">หมวด / รายละเอียด</th>
-                    <th class="text-right py-3 font-thai">จำนวน</th>
-                    <th class="text-right py-3 font-thai">ราคา/หน่วย</th>
-                    <th class="text-right py-3 font-thai">จำนวนเงิน</th>
-                    <th class="text-right py-3">VAT 7%</th>
-                    <th class="text-right py-3">WHT</th>
-                    <th class="text-right py-3 font-thai">ยอดสุทธิ</th>
-                    <th class="px-4"></th>
-                  </tr>
+                <thead class="bg-[#F8F5FF] text-[10px] uppercase tracking-widest text-[#6B6B85]">
+                  <tr><th class="text-left px-6 py-3 font-bold">Memo No</th><th class="text-left py-3 font-bold font-thai">เรื่อง</th><th class="text-right py-3 font-bold font-thai">ยอด</th><th class="text-left py-3 font-bold font-thai">สถานะ</th><th class="px-6"></th></tr>
                 </thead>
                 <tbody>
-                  <tr class="border-t border-[#E8E3D6]">
-                    <td class="px-4 py-4 font-mono text-xs text-[#8A99AE]">01</td>
-                    <td class="py-4">
-                      <div class="text-xs uppercase tracking-wide text-[#D9603F] font-medium">Marketing Expense</div>
-                      <div class="font-thai mt-0.5">ค่า Facebook Ads — Speed Boat Tour Promo</div>
-                      <div class="text-xs text-[#8A99AE] mt-1 font-thai">Supplier: Meta Platforms Ireland Ltd.</div>
-                    </td>
-                    <td class="py-4 text-right font-mono">1</td>
-                    <td class="py-4 text-right font-mono">25,000.00</td>
-                    <td class="py-4 text-right font-mono font-medium">25,000.00</td>
-                    <td class="py-4 text-right font-mono text-[#3A6FA0]">1,750.00</td>
-                    <td class="py-4 text-right font-mono text-[#8A99AE]">—</td>
-                    <td class="py-4 text-right font-mono font-semibold">26,750.00</td>
-                    <td class="px-4"><button class="btn-ghost p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></td>
+                  <tr class="table-row border-t border-[#F0EEF7] cursor-pointer" onclick="navigate('memo-detail')">
+                    <td class="px-6 py-3.5 font-mono text-xs font-bold">Lo-MKT-2026-05-012</td>
+                    <td class="py-3.5 font-thai">ค่าโฆษณา Facebook Ads</td>
+                    <td class="py-3.5 text-right font-mono font-bold">฿44,430</td>
+                    <td class="py-3.5"><span class="badge st-submitted">Submitted</span></td>
+                    <td class="px-6"><i data-lucide="chevron-right" class="w-4 h-4 text-[#A8A8C0]"></i></td>
                   </tr>
-                  <tr class="border-t border-[#E8E3D6]">
-                    <td class="px-4 py-4 font-mono text-xs text-[#8A99AE]">02</td>
-                    <td class="py-4">
-                      <div class="text-xs uppercase tracking-wide text-[#D9603F] font-medium">Marketing Expense</div>
-                      <div class="font-thai mt-0.5">ค่าผลิต Content Video สำหรับโฆษณา</div>
-                      <div class="text-xs text-[#8A99AE] mt-1 font-thai">Supplier: Phuket Digital Agency Co., Ltd.</div>
-                    </td>
-                    <td class="py-4 text-right font-mono">2</td>
-                    <td class="py-4 text-right font-mono">8,500.00</td>
-                    <td class="py-4 text-right font-mono font-medium">17,000.00</td>
-                    <td class="py-4 text-right font-mono text-[#3A6FA0]">1,190.00</td>
-                    <td class="py-4 text-right font-mono text-[#B84545]">-510.00</td>
-                    <td class="py-4 text-right font-mono font-semibold">17,680.00</td>
-                    <td class="px-4"><button class="btn-ghost p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></td>
+                  <tr class="table-row border-t border-[#F0EEF7] cursor-pointer">
+                    <td class="px-6 py-3.5 font-mono text-xs font-bold">Lo-PKT-2026-05-008</td>
+                    <td class="py-3.5 font-thai">ค่าซ่อมเรือ Speed Boat #3</td>
+                    <td class="py-3.5 text-right font-mono font-bold">฿128,500</td>
+                    <td class="py-3.5"><span class="badge st-director">Director Approved</span></td>
+                    <td class="px-6"><i data-lucide="chevron-right" class="w-4 h-4 text-[#A8A8C0]"></i></td>
                   </tr>
-                  <!-- Total row -->
-                  <tr class="bg-[#FBFAF6] border-t-2 border-[#0F2540]">
-                    <td colspan="4" class="px-4 py-3 font-thai text-xs uppercase tracking-widest text-[#8A99AE] text-right">รวม</td>
-                    <td class="py-3 text-right font-mono font-semibold">42,000.00</td>
-                    <td class="py-3 text-right font-mono font-semibold text-[#3A6FA0]">2,940.00</td>
-                    <td class="py-3 text-right font-mono font-semibold text-[#B84545]">-510.00</td>
-                    <td class="py-3 text-right font-mono font-bold text-base text-[#0F2540]">44,430.00</td>
-                    <td></td>
+                  <tr class="table-row border-t border-[#F0EEF7] cursor-pointer">
+                    <td class="px-6 py-3.5 font-mono text-xs font-bold">AS-SA-2026-05-005</td>
+                    <td class="py-3.5 font-thai">ค่าคอมมิชชั่นเอเย่นต์ทัวร์</td>
+                    <td class="py-3.5 text-right font-mono font-bold">฿82,300</td>
+                    <td class="py-3.5"><span class="badge st-paid">Paid</span></td>
+                    <td class="px-6"><i data-lucide="chevron-right" class="w-4 h-4 text-[#A8A8C0]"></i></td>
+                  </tr>
+                  <tr class="table-row border-t border-[#F0EEF7] cursor-pointer">
+                    <td class="px-6 py-3.5 font-mono text-xs font-bold">Lo-ACC-2026-05-003</td>
+                    <td class="py-3.5 font-thai">ค่าธรรมเนียมที่ปรึกษาภาษี Q2</td>
+                    <td class="py-3.5 text-right font-mono font-bold">฿35,000</td>
+                    <td class="py-3.5"><span class="badge st-waiting">Waiting Receipt</span></td>
+                    <td class="px-6"><i data-lucide="chevron-right" class="w-4 h-4 text-[#A8A8C0]"></i></td>
+                  </tr>
+                  <tr class="table-row border-t border-[#F0EEF7] cursor-pointer">
+                    <td class="px-6 py-3.5 font-mono text-xs font-bold">Lo-HR-2026-05-002</td>
+                    <td class="py-3.5 font-thai">ค่าจัดงานเลี้ยงสังสรรค์</td>
+                    <td class="py-3.5 text-right font-mono font-bold">฿58,000</td>
+                    <td class="py-3.5"><span class="badge st-revision">Need Revision</span></td>
+                    <td class="px-6"><i data-lucide="chevron-right" class="w-4 h-4 text-[#A8A8C0]"></i></td>
                   </tr>
                 </tbody>
               </table>
             </div>
-          </div>
 
-          <!-- Section 3: Payment -->
-          <div class="bg-white rounded-xl border border-[#E8E3D6] mb-4">
-            <div class="px-6 py-4 border-b border-[#E8E3D6] flex items-center gap-3">
-              <div class="w-7 h-7 rounded-full bg-[#0F2540] text-white flex items-center justify-center text-xs font-mono">3</div>
-              <h3 class="font-semibold font-thai">ข้อมูลการชำระเงิน</h3>
-            </div>
-            <div class="p-6 grid grid-cols-2 gap-5">
-              <div>
-                <label class="text-xs font-medium text-[#4A5D75] uppercase tracking-wide font-thai">วิธีการจ่าย *</label>
-                <select class="input w-full mt-2"><option>Bank Transfer</option><option>Cash</option><option>Credit Card</option></select>
-              </div>
-              <div>
-                <label class="text-xs font-medium text-[#4A5D75] uppercase tracking-wide font-thai">ประเภทผู้รับเงิน *</label>
-                <select class="input w-full mt-2"><option>Supplier</option><option>Employee</option><option>Company</option></select>
-              </div>
-              <div>
-                <label class="text-xs font-medium text-[#4A5D75] uppercase tracking-wide font-thai">ชื่อผู้รับเงิน *</label>
-                <input class="input w-full mt-2" value="Phuket Digital Agency Co., Ltd.">
-              </div>
-              <div>
-                <label class="text-xs font-medium text-[#4A5D75] uppercase tracking-wide font-thai">ธนาคาร</label>
-                <input class="input w-full mt-2" value="Kasikorn Bank">
-              </div>
-              <div>
-                <label class="text-xs font-medium text-[#4A5D75] uppercase tracking-wide font-thai">ชื่อบัญชี</label>
-                <input class="input w-full mt-2" value="Phuket Digital Agency Co., Ltd.">
-              </div>
-              <div>
-                <label class="text-xs font-medium text-[#4A5D75] uppercase tracking-wide font-thai">เลขที่บัญชี</label>
-                <input class="input w-full mt-2 font-mono" value="123-4-56789-0">
-              </div>
-            </div>
-          </div>
-
-          <!-- Section 4: Attachments -->
-          <div class="bg-white rounded-xl border border-[#E8E3D6] mb-4">
-            <div class="px-6 py-4 border-b border-[#E8E3D6] flex items-center gap-3">
-              <div class="w-7 h-7 rounded-full bg-[#0F2540] text-white flex items-center justify-center text-xs font-mono">4</div>
-              <h3 class="font-semibold font-thai">เอกสารแนบ</h3>
-            </div>
-            <div class="p-6">
-              <div class="border-2 border-dashed border-[#E8E3D6] rounded-xl p-8 text-center hover:border-[#D9603F] transition cursor-pointer">
-                <i data-lucide="upload-cloud" class="w-10 h-10 text-[#8A99AE] mx-auto mb-3"></i>
-                <div class="font-medium font-thai">ลากไฟล์มาวางที่นี่ หรือคลิกเพื่อเลือก</div>
-                <div class="text-xs text-[#8A99AE] mt-1 font-thai">รองรับ: ใบเสนอราคา, ใบแจ้งหนี้, ใบเสร็จ, สลิปโอนเงิน (PDF, JPG, PNG ไม่เกิน 10 MB)</div>
-              </div>
-              <div class="grid grid-cols-3 gap-3 mt-4">
-                <div class="border border-[#E8E3D6] rounded-lg p-3 flex items-center gap-3">
-                  <div class="w-10 h-12 bg-[#FBE5DC] rounded flex items-center justify-center text-[#D9603F] font-mono text-[10px] font-bold">PDF</div>
-                  <div class="flex-1 min-w-0">
-                    <div class="text-xs font-medium truncate">Quotation_Meta_May.pdf</div>
-                    <div class="text-[10px] text-[#8A99AE] mt-0.5"><span class="badge st-submitted">Quotation</span> · 245 KB</div>
-                  </div>
-                  <button class="btn-ghost p-1"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+            <!-- Company breakdown card -->
+            <div class="bg-white rounded-3xl p-6">
+              <div class="flex justify-between items-center mb-1">
+                <div>
+                  <h3 class="font-bold font-thai">ตามบริษัท</h3>
+                  <p class="text-xs text-[#6B6B85] font-thai">เดือนนี้</p>
                 </div>
-                <div class="border border-[#E8E3D6] rounded-lg p-3 flex items-center gap-3">
-                  <div class="w-10 h-12 bg-[#DCE7F3] rounded flex items-center justify-center text-[#3A6FA0] font-mono text-[10px] font-bold">PDF</div>
-                  <div class="flex-1 min-w-0">
-                    <div class="text-xs font-medium truncate">Invoice_PhuketDigital.pdf</div>
-                    <div class="text-[10px] text-[#8A99AE] mt-0.5"><span class="badge st-manager">Invoice</span> · 412 KB</div>
+                <button class="btn-circle bg-[#F8F5FF]"><i data-lucide="more-horizontal" class="w-4 h-4 text-[#6B6B85]"></i></button>
+              </div>
+
+              <div class="space-y-4 mt-5">
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <div class="flex items-center gap-2">
+                      <div class="w-8 h-8 rounded-lg bg-[#5B3FE5] text-white flex items-center justify-center text-[10px] font-mono font-bold">Lo</div>
+                      <div>
+                        <div class="text-xs font-bold font-thai">LOVE ISLAND</div>
+                        <div class="text-[10px] text-[#6B6B85] font-mono">98 memos</div>
+                      </div>
+                    </div>
+                    <div class="font-mono font-bold">฿2.1M</div>
                   </div>
-                  <button class="btn-ghost p-1"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+                  <div class="h-2 bg-[#F0EEF7] rounded-full overflow-hidden"><div class="h-full bg-[#5B3FE5] rounded-full" style="width:75%"></div></div>
+                </div>
+
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <div class="flex items-center gap-2">
+                      <div class="w-8 h-8 rounded-lg bg-[#C5F26A] text-[#1A1A2E] flex items-center justify-center text-[10px] font-mono font-bold">AS</div>
+                      <div>
+                        <div class="text-xs font-bold font-thai">ANDAMAN SUNDAY</div>
+                        <div class="text-[10px] text-[#6B6B85] font-mono">44 memos</div>
+                      </div>
+                    </div>
+                    <div class="font-mono font-bold">฿700K</div>
+                  </div>
+                  <div class="h-2 bg-[#F0EEF7] rounded-full overflow-hidden"><div class="h-full bg-[#C5F26A] rounded-full" style="width:25%"></div></div>
+                </div>
+
+                <div class="border-t border-[#F0EEF7] pt-4 mt-4">
+                  <div class="text-[10px] text-[#6B6B85] uppercase tracking-widest font-bold font-thai mb-2">ขั้นตอน Workflow</div>
+                  <div class="grid grid-cols-3 gap-2">
+                    <div class="bg-[#FFE0E0] rounded-xl p-2 text-center">
+                      <div class="font-mono font-bold text-[#FF5757]">23</div>
+                      <div class="text-[9px] text-[#FF5757] font-thai">รออนุมัติ</div>
+                    </div>
+                    <div class="bg-[#FFF2DC] rounded-xl p-2 text-center">
+                      <div class="font-mono font-bold text-[#B27A2A]">12</div>
+                      <div class="text-[9px] text-[#B27A2A] font-thai">รอจ่าย</div>
+                    </div>
+                    <div class="bg-[#DCFAE6] rounded-xl p-2 text-center">
+                      <div class="font-mono font-bold text-[#1F8B4F]">78</div>
+                      <div class="text-[9px] text-[#1F8B4F] font-thai">ปิดแล้ว</div>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          </div>
-
-          <div class="bg-[#0F2540] rounded-xl p-5 text-white flex items-center justify-between">
-            <div>
-              <div class="text-xs uppercase tracking-widest text-white/50 font-thai">ยอดสุทธิที่ขออนุมัติ</div>
-              <div class="text-3xl font-semibold font-mono mt-1">฿44,430.00</div>
-            </div>
-            <div class="text-right text-xs text-white/70 font-thai">
-              <div>VAT: <span class="font-mono text-white">+฿2,940.00</span></div>
-              <div>Withholding Tax: <span class="font-mono text-white">-฿510.00</span></div>
-              <div class="mt-1 text-white/50">รหัสประจำตัวผู้เสียภาษี: 0835560006732</div>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- MEMO DETAIL -->
-      <div id="page-memo-detail" class="page p-8">
-        <div class="max-w-6xl">
-          <a class="text-xs text-[#8A99AE] hover:text-[#0F2540] cursor-pointer flex items-center gap-1 font-thai" onclick="navigate('memos')">
-            <i data-lucide="arrow-left" class="w-3 h-3"></i>กลับไปหน้า Memo ทั้งหมด
-          </a>
-
-          <div class="mt-3 flex items-start justify-between mb-6">
+        <!-- MEMO LIST -->
+        <div id="page-memos" class="page">
+          <div class="mb-6 flex items-end justify-between">
             <div>
-              <div class="flex items-center gap-3 mb-2">
-                <span class="font-mono text-sm font-semibold bg-white border border-[#E8E3D6] px-3 py-1 rounded">Lo-MKT-2026-05-012</span>
-                <span class="badge st-submitted"><span class="badge-dot bg-[#3A6FA0]"></span>Submitted</span>
-                <span class="text-xs text-[#8A99AE] font-thai">รอ <strong class="text-[#0F2540]">Manager Approval</strong></span>
-              </div>
-              <h1 class="text-2xl font-semibold font-thai">ค่าโฆษณา Facebook Ads เดือนพฤษภาคม</h1>
-              <div class="flex items-center gap-4 text-xs text-[#4A5D75] mt-2 font-thai">
-                <span>📅 6 พ.ค. 2026</span>
-                <span>👤 วิภา ส. (Marketing)</span>
-                <span>🏢 LOVE ISLAND CO., LTD.</span>
-                <span>💰 ขอจ่าย: 15 พ.ค. 2026</span>
-              </div>
+              <h1 class="text-4xl font-extrabold font-thai">Memo <span class="text-[#5B3FE5]">ทั้งหมด</span></h1>
+              <p class="text-sm text-[#6B6B85] mt-1.5 font-thai">รายการ Memo ค่าใช้จ่ายในระบบ</p>
             </div>
-            <div class="flex gap-2">
-              <button class="btn-ghost px-3 py-2 rounded-lg border border-[#E8E3D6] text-xs font-medium font-thai flex items-center gap-2">
-                <i data-lucide="file-down" class="w-3.5 h-3.5"></i>Export PDF
-              </button>
-              <button class="btn-ghost px-3 py-2 rounded-lg border border-[#E8E3D6] text-xs font-medium font-thai flex items-center gap-2">
-                <i data-lucide="copy" class="w-3.5 h-3.5"></i>Duplicate
-              </button>
-              <button class="btn-accent px-4 py-2 rounded-lg text-sm font-medium font-thai flex items-center gap-2">
-                <i data-lucide="check" class="w-4 h-4"></i>อนุมัติ
-              </button>
+            <button onclick="navigate('create-memo')" class="btn-lime px-5 py-3 rounded-full text-sm flex items-center gap-2 font-thai">
+              <i data-lucide="plus" class="w-4 h-4"></i>สร้าง Memo ใหม่
+            </button>
+          </div>
+
+          <!-- Filter card -->
+          <div class="bg-white rounded-3xl p-4 mb-4">
+            <div class="grid grid-cols-6 gap-3">
+              <div class="relative col-span-2">
+                <i data-lucide="search" class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-[#A8A8C0]"></i>
+                <input class="input-card w-full pl-11 rounded-2xl" placeholder="ค้นหา Memo, เรื่อง, ผู้ขอ...">
+              </div>
+              <select class="input-card rounded-2xl"><option>ทุกบริษัท</option><option>LOVE ISLAND</option><option>ANDAMAN SUNDAY</option></select>
+              <select class="input-card rounded-2xl"><option>ทุกแผนก</option><option>Marketing</option><option>Accounting</option></select>
+              <select class="input-card rounded-2xl"><option>ทุกสถานะ</option></select>
+              <select class="input-card rounded-2xl"><option>30 วันล่าสุด</option><option>เดือนนี้</option></select>
             </div>
           </div>
 
-          <div class="grid grid-cols-3 gap-4">
-            <!-- Left content (2 cols) -->
-            <div class="col-span-2 space-y-4">
-              <!-- Items table -->
-              <div class="bg-white rounded-xl border border-[#E8E3D6]">
-                <div class="px-6 py-4 border-b border-[#E8E3D6] flex justify-between items-center">
-                  <h3 class="font-semibold font-thai">รายการค่าใช้จ่าย</h3>
-                  <span class="text-xs text-[#8A99AE] font-thai">2 รายการ</span>
+          <!-- Status pills -->
+          <div class="flex gap-2 mb-4 overflow-x-auto scroll-x pb-2">
+            <button class="btn-purple px-4 py-2 rounded-full text-xs font-thai whitespace-nowrap">ทั้งหมด <span class="ml-2 font-mono opacity-80">142</span></button>
+            <button class="bg-white px-4 py-2 rounded-full text-xs font-bold text-[#1A1A2E] whitespace-nowrap font-thai border border-[#EBE5F7]">Draft <span class="ml-2 font-mono text-[#A8A8C0]">8</span></button>
+            <button class="bg-white px-4 py-2 rounded-full text-xs font-bold text-[#1A1A2E] whitespace-nowrap font-thai border border-[#EBE5F7]">รออนุมัติ <span class="ml-2 font-mono text-[#4A7BFF]">23</span></button>
+            <button class="bg-white px-4 py-2 rounded-full text-xs font-bold text-[#1A1A2E] whitespace-nowrap font-thai border border-[#EBE5F7]">รอจ่ายเงิน <span class="ml-2 font-mono text-[#B27A2A]">12</span></button>
+            <button class="bg-white px-4 py-2 rounded-full text-xs font-bold text-[#1A1A2E] whitespace-nowrap font-thai border border-[#EBE5F7]">รอใบเสร็จ <span class="ml-2 font-mono text-[#B27A2A]">15</span></button>
+            <button class="bg-white px-4 py-2 rounded-full text-xs font-bold text-[#1A1A2E] whitespace-nowrap font-thai border border-[#EBE5F7]">ปิดแล้ว <span class="ml-2 font-mono text-[#1F8B4F]">78</span></button>
+            <button class="bg-white px-4 py-2 rounded-full text-xs font-bold text-[#1A1A2E] whitespace-nowrap font-thai border border-[#EBE5F7]">Need Revision <span class="ml-2 font-mono text-[#C26A2B]">4</span></button>
+          </div>
+
+          <!-- Table -->
+          <div class="bg-white rounded-3xl overflow-hidden">
+            <table class="w-full text-sm">
+              <thead class="bg-[#F8F5FF] text-[10px] uppercase tracking-widest text-[#6B6B85]">
+                <tr>
+                  <th class="text-left px-6 py-4 font-bold"><input type="checkbox"></th>
+                  <th class="text-left py-4 font-bold">Memo No</th>
+                  <th class="text-left py-4 font-bold font-thai">เรื่อง / ผู้ขอ</th>
+                  <th class="text-left py-4 font-bold font-thai">แผนก</th>
+                  <th class="text-right py-4 font-bold font-thai">ยอดสุทธิ</th>
+                  <th class="text-left py-4 font-bold font-thai">สถานะ</th>
+                  <th class="text-left py-4 font-bold font-thai">กำหนดจ่าย</th>
+                  <th class="px-6"></th>
+                </tr>
+              </thead>
+              <tbody id="memo-table-body"></tbody>
+            </table>
+            <div class="px-6 py-4 flex items-center justify-between text-xs text-[#6B6B85] font-thai">
+              <div>แสดง 1–10 จาก 142 รายการ</div>
+              <div class="flex gap-1">
+                <button class="btn-ghost w-9 h-9 rounded-full">‹</button>
+                <button class="btn-purple w-9 h-9 rounded-full">1</button>
+                <button class="btn-ghost w-9 h-9 rounded-full">2</button>
+                <button class="btn-ghost w-9 h-9 rounded-full">3</button>
+                <button class="btn-ghost w-9 h-9 rounded-full">…</button>
+                <button class="btn-ghost w-9 h-9 rounded-full">15</button>
+                <button class="btn-ghost w-9 h-9 rounded-full">›</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CREATE MEMO -->
+        <div id="page-create-memo" class="page">
+          <div class="max-w-5xl">
+            <a class="text-xs text-[#6B6B85] hover:text-[#5B3FE5] cursor-pointer flex items-center gap-1 font-thai font-semibold" onclick="navigate('memos')">
+              <i data-lucide="arrow-left" class="w-3 h-3"></i>กลับไปหน้า Memo ทั้งหมด
+            </a>
+            <div class="mt-3 mb-6 flex items-end justify-between">
+              <div>
+                <h1 class="text-4xl font-extrabold font-thai">สร้าง Memo <span class="text-[#5B3FE5]">ใหม่</span></h1>
+                <div class="flex items-center gap-3 mt-3">
+                  <span class="text-sm text-[#6B6B85] font-thai">เลข Memo:</span>
+                  <span class="font-mono text-sm font-bold bg-white px-4 py-1.5 rounded-full">Lo-MKT-2026-05-013</span>
+                  <span class="badge st-draft">Draft</span>
                 </div>
+              </div>
+              <div class="flex gap-2">
+                <button class="bg-white px-4 py-2.5 rounded-full text-sm font-thai font-bold border border-[#EBE5F7]">ยกเลิก</button>
+                <button class="bg-white px-4 py-2.5 rounded-full text-sm font-thai font-bold border border-[#EBE5F7]">บันทึก Draft</button>
+                <button class="btn-lime px-5 py-2.5 rounded-full text-sm flex items-center gap-2 font-thai">
+                  <i data-lucide="send" class="w-4 h-4"></i>ส่งขออนุมัติ
+                </button>
+              </div>
+            </div>
+
+            <!-- Section 1: Header -->
+            <div class="bg-white rounded-3xl mb-4 overflow-hidden">
+              <div class="px-6 py-4 flex items-center gap-3 border-b border-[#F0EEF7]">
+                <div class="w-8 h-8 rounded-full bg-[#5B3FE5] text-white flex items-center justify-center text-xs font-bold font-mono">1</div>
+                <h3 class="font-bold font-thai">ข้อมูลหัว Memo</h3>
+              </div>
+              <div class="p-6 grid grid-cols-2 gap-5">
+                <div>
+                  <label class="text-xs font-bold text-[#1A1A2E] uppercase tracking-wide font-thai">บริษัท *</label>
+                  <select class="input-card w-full mt-2 rounded-2xl"><option>LOVE ISLAND CO., LTD. (Lo)</option><option>ANDAMAN SUNDAY CO., LTD. (AS)</option></select>
+                </div>
+                <div>
+                  <label class="text-xs font-bold text-[#1A1A2E] uppercase tracking-wide font-thai">แผนก *</label>
+                  <select class="input-card w-full mt-2 rounded-2xl"><option>MARKETING (MKT)</option></select>
+                </div>
+                <div>
+                  <label class="text-xs font-bold text-[#1A1A2E] uppercase tracking-wide font-thai">วันที่ Memo *</label>
+                  <input type="date" class="input-card w-full mt-2 rounded-2xl" value="2026-05-06">
+                </div>
+                <div>
+                  <label class="text-xs font-bold text-[#1A1A2E] uppercase tracking-wide font-thai">วันที่ใช้เงิน *</label>
+                  <input type="date" class="input-card w-full mt-2 rounded-2xl" value="2026-05-15">
+                </div>
+                <div class="col-span-2">
+                  <label class="text-xs font-bold text-[#1A1A2E] uppercase tracking-wide font-thai">เรื่อง *</label>
+                  <input class="input-card w-full mt-2 rounded-2xl" value="ค่าโฆษณา Facebook Ads เดือนพฤษภาคม">
+                </div>
+                <div class="col-span-2">
+                  <label class="text-xs font-bold text-[#1A1A2E] uppercase tracking-wide font-thai">วัตถุประสงค์</label>
+                  <textarea class="input-card w-full mt-2 rounded-2xl" rows="3">ขออนุมัติเบิกค่าโฆษณา Facebook Ads สำหรับโปรโมต High Season package เดือนพฤษภาคม โดยมีเป้าหมายเพิ่มยอดจองทัวร์ 25%</textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 2: Items -->
+            <div class="bg-white rounded-3xl mb-4 overflow-hidden">
+              <div class="px-6 py-4 flex items-center justify-between border-b border-[#F0EEF7]">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-full bg-[#5B3FE5] text-white flex items-center justify-center text-xs font-bold font-mono">2</div>
+                  <h3 class="font-bold font-thai">รายการค่าใช้จ่าย</h3>
+                </div>
+                <button class="btn-lime px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 font-thai"><i data-lucide="plus" class="w-3 h-3"></i>เพิ่มรายการ</button>
+              </div>
+              <div class="overflow-x-auto">
                 <table class="w-full text-sm">
-                  <thead class="bg-[#FBFAF6] text-[10px] uppercase tracking-widest text-[#8A99AE]">
-                    <tr><th class="text-left px-6 py-3 font-thai">รายการ</th><th class="text-right py-3 font-thai">จำนวน</th><th class="text-right py-3 font-thai">ยอด</th><th class="text-right py-3">VAT</th><th class="text-right pr-6 py-3 font-thai">สุทธิ</th></tr>
+                  <thead class="bg-[#F8F5FF] text-[10px] uppercase tracking-widest text-[#6B6B85]">
+                    <tr>
+                      <th class="text-left px-4 py-3 w-10 font-bold">#</th>
+                      <th class="text-left py-3 font-bold font-thai">หมวด / รายละเอียด</th>
+                      <th class="text-right py-3 font-bold font-thai">จำนวน</th>
+                      <th class="text-right py-3 font-bold font-thai">ราคา</th>
+                      <th class="text-right py-3 font-bold font-thai">รวม</th>
+                      <th class="text-right py-3 font-bold">VAT</th>
+                      <th class="text-right py-3 font-bold">WHT</th>
+                      <th class="text-right py-3 font-bold font-thai">ยอดสุทธิ</th>
+                      <th class="px-4"></th>
+                    </tr>
                   </thead>
                   <tbody>
-                    <tr class="border-t border-[#E8E3D6]">
-                      <td class="px-6 py-3 font-thai">ค่า Facebook Ads — Speed Boat Promo</td>
-                      <td class="py-3 text-right font-mono">1</td>
-                      <td class="py-3 text-right font-mono">25,000.00</td>
-                      <td class="py-3 text-right font-mono text-[#3A6FA0]">1,750.00</td>
-                      <td class="pr-6 py-3 text-right font-mono font-medium">26,750.00</td>
+                    <tr class="border-t border-[#F0EEF7]">
+                      <td class="px-4 py-4 font-mono text-xs text-[#A8A8C0]">01</td>
+                      <td class="py-4">
+                        <div class="text-[10px] uppercase tracking-wider text-[#5B3FE5] font-bold">Marketing Expense</div>
+                        <div class="font-thai mt-0.5 font-semibold">ค่า Facebook Ads — Speed Boat Promo</div>
+                        <div class="text-xs text-[#A8A8C0] mt-1 font-thai">Supplier: Meta Platforms Ireland Ltd.</div>
+                      </td>
+                      <td class="py-4 text-right font-mono">1</td>
+                      <td class="py-4 text-right font-mono">25,000</td>
+                      <td class="py-4 text-right font-mono font-semibold">25,000</td>
+                      <td class="py-4 text-right font-mono text-[#4A7BFF]">1,750</td>
+                      <td class="py-4 text-right font-mono text-[#A8A8C0]">—</td>
+                      <td class="py-4 text-right font-mono font-bold">26,750</td>
+                      <td class="px-4"><button class="btn-ghost w-8 h-8 rounded-full"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></td>
                     </tr>
-                    <tr class="border-t border-[#E8E3D6]">
-                      <td class="px-6 py-3 font-thai">ค่าผลิต Content Video</td>
-                      <td class="py-3 text-right font-mono">2</td>
-                      <td class="py-3 text-right font-mono">17,000.00</td>
-                      <td class="py-3 text-right font-mono text-[#3A6FA0]">1,190.00</td>
-                      <td class="pr-6 py-3 text-right font-mono font-medium">17,680.00</td>
+                    <tr class="border-t border-[#F0EEF7]">
+                      <td class="px-4 py-4 font-mono text-xs text-[#A8A8C0]">02</td>
+                      <td class="py-4">
+                        <div class="text-[10px] uppercase tracking-wider text-[#5B3FE5] font-bold">Marketing Expense</div>
+                        <div class="font-thai mt-0.5 font-semibold">ค่าผลิต Content Video</div>
+                        <div class="text-xs text-[#A8A8C0] mt-1 font-thai">Supplier: Phuket Digital Agency Co., Ltd.</div>
+                      </td>
+                      <td class="py-4 text-right font-mono">2</td>
+                      <td class="py-4 text-right font-mono">8,500</td>
+                      <td class="py-4 text-right font-mono font-semibold">17,000</td>
+                      <td class="py-4 text-right font-mono text-[#4A7BFF]">1,190</td>
+                      <td class="py-4 text-right font-mono text-[#FF5757]">-510</td>
+                      <td class="py-4 text-right font-mono font-bold">17,680</td>
+                      <td class="px-4"><button class="btn-ghost w-8 h-8 rounded-full"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></td>
                     </tr>
-                    <tr class="bg-[#0F2540] text-white">
-                      <td class="px-6 py-3 font-thai uppercase tracking-widest text-[10px]">รวมทั้งสิ้น</td>
-                      <td colspan="3" class="py-3 text-right font-mono text-xs opacity-60">VAT 2,940 / WHT -510</td>
-                      <td class="pr-6 py-3 text-right font-mono font-bold text-lg">฿44,430.00</td>
+                    <tr class="bg-[#F8F5FF] border-t-2 border-[#5B3FE5]">
+                      <td colspan="4" class="px-4 py-3 font-thai text-xs uppercase tracking-widest text-[#6B6B85] text-right font-bold">รวม</td>
+                      <td class="py-3 text-right font-mono font-bold">42,000</td>
+                      <td class="py-3 text-right font-mono font-bold text-[#4A7BFF]">2,940</td>
+                      <td class="py-3 text-right font-mono font-bold text-[#FF5757]">-510</td>
+                      <td class="py-3 text-right font-mono font-extrabold text-base text-[#5B3FE5]">44,430</td>
+                      <td></td>
                     </tr>
                   </tbody>
                 </table>
               </div>
+            </div>
 
-              <!-- Attachments -->
-              <div class="bg-white rounded-xl border border-[#E8E3D6] p-6">
-                <h3 class="font-semibold font-thai mb-4">เอกสารแนบ <span class="text-xs text-[#8A99AE] font-normal">(2 ไฟล์)</span></h3>
-                <div class="grid grid-cols-2 gap-3">
-                  <div class="border border-[#E8E3D6] rounded-lg p-3 flex items-center gap-3 hover:border-[#0F2540] cursor-pointer">
-                    <div class="w-10 h-12 bg-[#FBE5DC] rounded flex items-center justify-center text-[#D9603F] font-mono text-[10px] font-bold">PDF</div>
-                    <div class="flex-1">
-                      <div class="text-xs font-medium">Quotation_Meta_May.pdf</div>
-                      <div class="text-[10px] text-[#8A99AE] mt-0.5"><span class="badge st-submitted">Quotation</span></div>
-                    </div>
-                    <i data-lucide="external-link" class="w-3.5 h-3.5 text-[#8A99AE]"></i>
-                  </div>
-                  <div class="border border-[#E8E3D6] rounded-lg p-3 flex items-center gap-3 hover:border-[#0F2540] cursor-pointer">
-                    <div class="w-10 h-12 bg-[#DCE7F3] rounded flex items-center justify-center text-[#3A6FA0] font-mono text-[10px] font-bold">PDF</div>
-                    <div class="flex-1">
-                      <div class="text-xs font-medium">Invoice_PhuketDigital.pdf</div>
-                      <div class="text-[10px] text-[#8A99AE] mt-0.5"><span class="badge st-manager">Invoice</span></div>
-                    </div>
-                    <i data-lucide="external-link" class="w-3.5 h-3.5 text-[#8A99AE]"></i>
-                  </div>
+            <!-- Section 3: Payment -->
+            <div class="bg-white rounded-3xl mb-4 overflow-hidden">
+              <div class="px-6 py-4 flex items-center gap-3 border-b border-[#F0EEF7]">
+                <div class="w-8 h-8 rounded-full bg-[#5B3FE5] text-white flex items-center justify-center text-xs font-bold font-mono">3</div>
+                <h3 class="font-bold font-thai">ข้อมูลการชำระเงิน</h3>
+              </div>
+              <div class="p-6 grid grid-cols-2 gap-5">
+                <div>
+                  <label class="text-xs font-bold text-[#1A1A2E] uppercase tracking-wide font-thai">วิธีจ่าย *</label>
+                  <select class="input-card w-full mt-2 rounded-2xl"><option>Bank Transfer</option></select>
+                </div>
+                <div>
+                  <label class="text-xs font-bold text-[#1A1A2E] uppercase tracking-wide font-thai">ประเภทผู้รับ *</label>
+                  <select class="input-card w-full mt-2 rounded-2xl"><option>Supplier</option></select>
+                </div>
+                <div>
+                  <label class="text-xs font-bold text-[#1A1A2E] uppercase tracking-wide font-thai">ชื่อผู้รับเงิน *</label>
+                  <input class="input-card w-full mt-2 rounded-2xl" value="Phuket Digital Agency Co., Ltd.">
+                </div>
+                <div>
+                  <label class="text-xs font-bold text-[#1A1A2E] uppercase tracking-wide font-thai">ธนาคาร</label>
+                  <input class="input-card w-full mt-2 rounded-2xl" value="Kasikorn Bank">
+                </div>
+                <div>
+                  <label class="text-xs font-bold text-[#1A1A2E] uppercase tracking-wide font-thai">ชื่อบัญชี</label>
+                  <input class="input-card w-full mt-2 rounded-2xl" value="Phuket Digital Agency Co., Ltd.">
+                </div>
+                <div>
+                  <label class="text-xs font-bold text-[#1A1A2E] uppercase tracking-wide font-thai">เลขบัญชี</label>
+                  <input class="input-card w-full mt-2 rounded-2xl font-mono" value="123-4-56789-0">
                 </div>
               </div>
+            </div>
 
-              <!-- Comment box -->
-              <div class="bg-white rounded-xl border border-[#E8E3D6] p-6">
-                <h3 class="font-semibold font-thai mb-4">ความคิดเห็น</h3>
-                <div class="space-y-4 mb-4">
-                  <div class="flex gap-3">
-                    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#3A6FA0] to-[#0F2540] text-white flex items-center justify-center text-xs font-semibold flex-shrink-0">วส</div>
-                    <div class="flex-1">
-                      <div class="flex items-center gap-2"><span class="text-sm font-medium">วิภา สวัสดี</span><span class="text-[10px] text-[#8A99AE] font-thai">Requester · 2 ชม.ที่แล้ว</span></div>
-                      <div class="text-sm text-[#4A5D75] mt-1 font-thai">ส่งขออนุมัติพร้อมใบเสนอราคาและใบแจ้งหนี้แล้วค่ะ ขอบคุณค่ะ</div>
+            <!-- Section 4: Attachments -->
+            <div class="bg-white rounded-3xl mb-4 overflow-hidden">
+              <div class="px-6 py-4 flex items-center gap-3 border-b border-[#F0EEF7]">
+                <div class="w-8 h-8 rounded-full bg-[#5B3FE5] text-white flex items-center justify-center text-xs font-bold font-mono">4</div>
+                <h3 class="font-bold font-thai">เอกสารแนบ</h3>
+              </div>
+              <div class="p-6">
+                <div class="border-2 border-dashed border-[#EBE5F7] rounded-2xl p-8 text-center hover:border-[#5B3FE5] transition cursor-pointer bg-[#F8F5FF]">
+                  <i data-lucide="upload-cloud" class="w-10 h-10 text-[#5B3FE5] mx-auto mb-3"></i>
+                  <div class="font-bold font-thai">ลากไฟล์มาวางที่นี่</div>
+                  <div class="text-xs text-[#6B6B85] mt-1 font-thai">รองรับ PDF, JPG, PNG ไม่เกิน 10 MB</div>
+                </div>
+                <div class="grid grid-cols-3 gap-3 mt-4">
+                  <div class="bg-[#F8F5FF] rounded-2xl p-3 flex items-center gap-3">
+                    <div class="w-10 h-12 bg-white rounded-xl flex items-center justify-center text-[#FF5757] font-mono text-[10px] font-bold">PDF</div>
+                    <div class="flex-1 min-w-0">
+                      <div class="text-xs font-bold truncate">Quotation_Meta.pdf</div>
+                      <div class="text-[10px] text-[#A8A8C0] mt-0.5">Quotation · 245 KB</div>
                     </div>
                   </div>
-                </div>
-                <div class="flex gap-3 pt-4 border-t border-[#E8E3D6]">
-                  <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#D9603F] to-[#B84F32] text-white flex items-center justify-center text-xs font-semibold flex-shrink-0">SC</div>
-                  <div class="flex-1">
-                    <textarea class="input w-full" rows="2" placeholder="เพิ่มความคิดเห็น..."></textarea>
+                  <div class="bg-[#F8F5FF] rounded-2xl p-3 flex items-center gap-3">
+                    <div class="w-10 h-12 bg-white rounded-xl flex items-center justify-center text-[#4A7BFF] font-mono text-[10px] font-bold">PDF</div>
+                    <div class="flex-1 min-w-0">
+                      <div class="text-xs font-bold truncate">Invoice.pdf</div>
+                      <div class="text-[10px] text-[#A8A8C0] mt-0.5">Invoice · 412 KB</div>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Right sidebar -->
-            <div class="space-y-4">
-              <!-- Approval Timeline -->
-              <div class="bg-white rounded-xl border border-[#E8E3D6] p-6">
-                <h3 class="font-semibold font-thai mb-1">Approval Timeline</h3>
-                <p class="text-xs text-[#8A99AE] font-thai mb-5">ขั้นตอนการอนุมัติ Memo</p>
-                <div class="space-y-4">
-                  <div class="timeline-step done flex gap-3">
-                    <div class="w-8 h-8 rounded-full bg-[#2D8F7C] text-white flex items-center justify-center flex-shrink-0"><i data-lucide="check" class="w-4 h-4"></i></div>
-                    <div class="flex-1 pb-4">
-                      <div class="font-medium text-sm font-thai">สร้าง Memo</div>
-                      <div class="text-xs text-[#8A99AE] font-thai">วิภา สวัสดี · 6 พ.ค. 14:23</div>
+            <!-- Total card -->
+            <div class="hero-purple p-6 flex items-center justify-between">
+              <div class="relative z-10">
+                <div class="text-xs uppercase tracking-widest text-white/70 font-bold font-thai">ยอดสุทธิที่ขออนุมัติ</div>
+                <div class="text-5xl font-extrabold font-mono mt-2">฿44,430</div>
+              </div>
+              <div class="relative z-10 text-right text-xs text-white/80 font-thai">
+                <div>VAT: <span class="font-mono text-white">+฿2,940</span></div>
+                <div>WHT: <span class="font-mono text-white">-฿510</span></div>
+                <div class="mt-1 text-white/60">ภาษี: 0835560006732</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MEMO DETAIL -->
+        <div id="page-memo-detail" class="page">
+          <div class="max-w-6xl">
+            <a class="text-xs text-[#6B6B85] hover:text-[#5B3FE5] cursor-pointer flex items-center gap-1 font-thai font-semibold" onclick="navigate('memos')">
+              <i data-lucide="arrow-left" class="w-3 h-3"></i>กลับไปหน้า Memo ทั้งหมด
+            </a>
+
+            <div class="mt-3 flex items-start justify-between mb-6">
+              <div>
+                <div class="flex items-center gap-3 mb-3">
+                  <span class="font-mono text-sm font-bold bg-white px-4 py-1.5 rounded-full">Lo-MKT-2026-05-012</span>
+                  <span class="badge st-submitted">Submitted</span>
+                  <span class="text-xs text-[#6B6B85] font-thai">รอ <strong class="text-[#1A1A2E]">Manager Approval</strong></span>
+                </div>
+                <h1 class="text-3xl font-extrabold font-thai">ค่าโฆษณา Facebook Ads <span class="text-[#5B3FE5]">เดือนพฤษภาคม</span></h1>
+                <div class="flex items-center gap-4 text-xs text-[#6B6B85] mt-3 font-thai">
+                  <span>📅 6 พ.ค. 2026</span>
+                  <span>👤 วิภา ส.</span>
+                  <span>🏢 LOVE ISLAND</span>
+                  <span>💰 จ่าย: 15 พ.ค.</span>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button class="bg-white px-3 py-2 rounded-full text-xs font-bold border border-[#EBE5F7] flex items-center gap-2 font-thai"><i data-lucide="file-down" class="w-3.5 h-3.5"></i>PDF</button>
+                <button class="bg-white px-3 py-2 rounded-full text-xs font-bold border border-[#EBE5F7] flex items-center gap-2 font-thai"><i data-lucide="copy" class="w-3.5 h-3.5"></i>Duplicate</button>
+                <button class="btn-lime px-5 py-2 rounded-full text-sm flex items-center gap-2 font-thai"><i data-lucide="check" class="w-4 h-4"></i>อนุมัติ</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4">
+              <div class="col-span-2 space-y-4">
+                <!-- Items -->
+                <div class="bg-white rounded-3xl overflow-hidden">
+                  <div class="px-6 py-5 flex justify-between items-center border-b border-[#F0EEF7]">
+                    <h3 class="font-bold font-thai">รายการค่าใช้จ่าย</h3>
+                    <span class="text-xs text-[#6B6B85] font-thai">2 รายการ</span>
+                  </div>
+                  <table class="w-full text-sm">
+                    <thead class="bg-[#F8F5FF] text-[10px] uppercase tracking-widest text-[#6B6B85]">
+                      <tr><th class="text-left px-6 py-3 font-bold font-thai">รายการ</th><th class="text-right py-3 font-bold font-thai">จำนวน</th><th class="text-right py-3 font-bold font-thai">ยอด</th><th class="text-right py-3 font-bold">VAT</th><th class="text-right pr-6 py-3 font-bold font-thai">สุทธิ</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr class="border-t border-[#F0EEF7]">
+                        <td class="px-6 py-3 font-thai">ค่า Facebook Ads</td>
+                        <td class="py-3 text-right font-mono">1</td>
+                        <td class="py-3 text-right font-mono">25,000</td>
+                        <td class="py-3 text-right font-mono text-[#4A7BFF]">1,750</td>
+                        <td class="pr-6 py-3 text-right font-mono font-bold">26,750</td>
+                      </tr>
+                      <tr class="border-t border-[#F0EEF7]">
+                        <td class="px-6 py-3 font-thai">ค่าผลิต Content Video</td>
+                        <td class="py-3 text-right font-mono">2</td>
+                        <td class="py-3 text-right font-mono">17,000</td>
+                        <td class="py-3 text-right font-mono text-[#4A7BFF]">1,190</td>
+                        <td class="pr-6 py-3 text-right font-mono font-bold">17,680</td>
+                      </tr>
+                      <tr class="hero-purple">
+                        <td class="px-6 py-4 font-thai uppercase tracking-widest text-[10px] font-bold">รวมทั้งสิ้น</td>
+                        <td colspan="3" class="py-4 text-right font-mono text-xs opacity-70">VAT 2,940 / WHT -510</td>
+                        <td class="pr-6 py-4 text-right font-mono font-extrabold text-xl">฿44,430</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Attachments -->
+                <div class="bg-white rounded-3xl p-6">
+                  <h3 class="font-bold font-thai mb-4">เอกสารแนบ <span class="text-xs text-[#6B6B85] font-normal">(2 ไฟล์)</span></h3>
+                  <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-[#F8F5FF] rounded-2xl p-3 flex items-center gap-3 hover:ring-2 hover:ring-[#5B3FE5] cursor-pointer transition">
+                      <div class="w-10 h-12 bg-white rounded-xl flex items-center justify-center text-[#FF5757] font-mono text-[10px] font-bold">PDF</div>
+                      <div class="flex-1">
+                        <div class="text-xs font-bold">Quotation_Meta.pdf</div>
+                        <div class="text-[10px] text-[#A8A8C0] mt-0.5">Quotation</div>
+                      </div>
+                      <i data-lucide="external-link" class="w-3.5 h-3.5 text-[#A8A8C0]"></i>
+                    </div>
+                    <div class="bg-[#F8F5FF] rounded-2xl p-3 flex items-center gap-3 hover:ring-2 hover:ring-[#5B3FE5] cursor-pointer transition">
+                      <div class="w-10 h-12 bg-white rounded-xl flex items-center justify-center text-[#4A7BFF] font-mono text-[10px] font-bold">PDF</div>
+                      <div class="flex-1">
+                        <div class="text-xs font-bold">Invoice.pdf</div>
+                        <div class="text-[10px] text-[#A8A8C0] mt-0.5">Invoice</div>
+                      </div>
+                      <i data-lucide="external-link" class="w-3.5 h-3.5 text-[#A8A8C0]"></i>
                     </div>
                   </div>
-                  <div class="timeline-step done flex gap-3">
-                    <div class="w-8 h-8 rounded-full bg-[#2D8F7C] text-white flex items-center justify-center flex-shrink-0"><i data-lucide="send" class="w-4 h-4"></i></div>
-                    <div class="flex-1 pb-4">
-                      <div class="font-medium text-sm font-thai">ส่งขออนุมัติ</div>
-                      <div class="text-xs text-[#8A99AE] font-thai">วิภา สวัสดี · 6 พ.ค. 14:25</div>
-                    </div>
-                  </div>
-                  <div class="timeline-step current flex gap-3">
-                    <div class="w-8 h-8 rounded-full bg-[#D9603F] text-white flex items-center justify-center flex-shrink-0 ring-4 ring-[#FBE5DC]"><i data-lucide="clock" class="w-4 h-4"></i></div>
-                    <div class="flex-1 pb-4">
-                      <div class="font-medium text-sm font-thai">Manager Approval</div>
-                      <div class="text-xs text-[#D9603F] font-thai">รอสมชาย เจริญสุข · 2 ชม.</div>
-                    </div>
-                  </div>
-                  <div class="timeline-step flex gap-3">
-                    <div class="w-8 h-8 rounded-full bg-[#F0EBDD] text-[#8A99AE] flex items-center justify-center flex-shrink-0"><i data-lucide="calculator" class="w-4 h-4"></i></div>
-                    <div class="flex-1 pb-4">
-                      <div class="font-medium text-sm text-[#8A99AE] font-thai">Accounting Check</div>
-                      <div class="text-xs text-[#8A99AE] font-thai">ฝ่ายบัญชี</div>
-                    </div>
-                  </div>
-                  <div class="timeline-step flex gap-3">
-                    <div class="w-8 h-8 rounded-full bg-[#F0EBDD] text-[#8A99AE] flex items-center justify-center flex-shrink-0"><i data-lucide="user-check" class="w-4 h-4"></i></div>
-                    <div class="flex-1 pb-4">
-                      <div class="font-medium text-sm text-[#8A99AE] font-thai">Director Approval</div>
-                      <div class="text-xs text-[#8A99AE] font-thai">ผู้บริหาร</div>
-                    </div>
-                  </div>
-                  <div class="timeline-step flex gap-3">
-                    <div class="w-8 h-8 rounded-full bg-[#F0EBDD] text-[#8A99AE] flex items-center justify-center flex-shrink-0"><i data-lucide="banknote" class="w-4 h-4"></i></div>
+                </div>
+
+                <!-- Comment -->
+                <div class="bg-white rounded-3xl p-6">
+                  <h3 class="font-bold font-thai mb-4">ความคิดเห็น</h3>
+                  <div class="flex gap-3 mb-4">
+                    <div class="w-9 h-9 rounded-full av-gradient-1 text-white flex items-center justify-center text-xs font-bold flex-shrink-0">วส</div>
                     <div class="flex-1">
-                      <div class="font-medium text-sm text-[#8A99AE] font-thai">Payment & Closed</div>
-                      <div class="text-xs text-[#8A99AE] font-thai">ฝ่ายบัญชี</div>
+                      <div class="flex items-center gap-2"><span class="text-sm font-bold">วิภา สวัสดี</span><span class="text-[10px] text-[#A8A8C0] font-thai">Requester · 2 ชม.ที่แล้ว</span></div>
+                      <div class="text-sm text-[#6B6B85] mt-1 font-thai">ส่งขออนุมัติพร้อมใบเสนอราคาและใบแจ้งหนี้แล้วค่ะ ขอบคุณค่ะ 🙏</div>
+                    </div>
+                  </div>
+                  <div class="flex gap-3 pt-4 border-t border-[#F0EEF7]">
+                    <div class="w-9 h-9 rounded-full av-gradient-2 text-white flex items-center justify-center text-xs font-bold flex-shrink-0">สจ</div>
+                    <div class="flex-1">
+                      <textarea class="input-card w-full rounded-2xl" rows="2" placeholder="เพิ่มความคิดเห็น..."></textarea>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <!-- Quick info -->
-              <div class="bg-white rounded-xl border border-[#E8E3D6] p-6 space-y-3 text-sm">
-                <h3 class="font-semibold font-thai mb-2">ข้อมูลผู้รับเงิน</h3>
-                <div class="flex justify-between"><span class="text-[#8A99AE] font-thai">ชื่อ</span><span class="font-medium text-right">Phuket Digital Agency</span></div>
-                <div class="flex justify-between"><span class="text-[#8A99AE] font-thai">ธนาคาร</span><span class="font-medium">Kasikorn</span></div>
-                <div class="flex justify-between"><span class="text-[#8A99AE] font-thai">เลขบัญชี</span><span class="font-mono font-medium">123-4-56789-0</span></div>
-                <div class="flex justify-between border-t border-[#E8E3D6] pt-3"><span class="text-[#8A99AE] font-thai">วิธีจ่าย</span><span class="font-medium">Bank Transfer</span></div>
+              <!-- Sidebar -->
+              <div class="space-y-4">
+                <div class="bg-white rounded-3xl p-6">
+                  <h3 class="font-bold font-thai mb-1">Approval Timeline</h3>
+                  <p class="text-xs text-[#6B6B85] font-thai mb-5">ขั้นตอนการอนุมัติ</p>
+                  <div class="space-y-4">
+                    <div class="timeline-step done flex gap-3">
+                      <div class="w-10 h-10 rounded-full bg-[#C5F26A] text-[#1A1A2E] flex items-center justify-center flex-shrink-0"><i data-lucide="check" class="w-4 h-4"></i></div>
+                      <div class="flex-1 pb-4">
+                        <div class="font-bold text-sm font-thai">สร้าง Memo</div>
+                        <div class="text-xs text-[#A8A8C0] font-thai">วิภา · 6 พ.ค. 14:23</div>
+                      </div>
+                    </div>
+                    <div class="timeline-step done flex gap-3">
+                      <div class="w-10 h-10 rounded-full bg-[#C5F26A] text-[#1A1A2E] flex items-center justify-center flex-shrink-0"><i data-lucide="send" class="w-4 h-4"></i></div>
+                      <div class="flex-1 pb-4">
+                        <div class="font-bold text-sm font-thai">ส่งขออนุมัติ</div>
+                        <div class="text-xs text-[#A8A8C0] font-thai">วิภา · 6 พ.ค. 14:25</div>
+                      </div>
+                    </div>
+                    <div class="timeline-step current flex gap-3">
+                      <div class="w-10 h-10 rounded-full bg-[#5B3FE5] text-white flex items-center justify-center flex-shrink-0 ring-4 ring-[#EBE3FF]"><i data-lucide="clock" class="w-4 h-4"></i></div>
+                      <div class="flex-1 pb-4">
+                        <div class="font-bold text-sm font-thai">Manager Approval</div>
+                        <div class="text-xs text-[#5B3FE5] font-thai font-semibold">รอสมชาย · 2 ชม.</div>
+                      </div>
+                    </div>
+                    <div class="timeline-step flex gap-3">
+                      <div class="w-10 h-10 rounded-full bg-[#F0EEF7] text-[#A8A8C0] flex items-center justify-center flex-shrink-0"><i data-lucide="calculator" class="w-4 h-4"></i></div>
+                      <div class="flex-1 pb-4">
+                        <div class="font-bold text-sm text-[#A8A8C0] font-thai">Accounting Check</div>
+                        <div class="text-xs text-[#A8A8C0] font-thai">ฝ่ายบัญชี</div>
+                      </div>
+                    </div>
+                    <div class="timeline-step flex gap-3">
+                      <div class="w-10 h-10 rounded-full bg-[#F0EEF7] text-[#A8A8C0] flex items-center justify-center flex-shrink-0"><i data-lucide="user-check" class="w-4 h-4"></i></div>
+                      <div class="flex-1 pb-4">
+                        <div class="font-bold text-sm text-[#A8A8C0] font-thai">Director Approval</div>
+                        <div class="text-xs text-[#A8A8C0] font-thai">ผู้บริหาร</div>
+                      </div>
+                    </div>
+                    <div class="timeline-step flex gap-3">
+                      <div class="w-10 h-10 rounded-full bg-[#F0EEF7] text-[#A8A8C0] flex items-center justify-center flex-shrink-0"><i data-lucide="banknote" class="w-4 h-4"></i></div>
+                      <div class="flex-1">
+                        <div class="font-bold text-sm text-[#A8A8C0] font-thai">Payment & Closed</div>
+                        <div class="text-xs text-[#A8A8C0] font-thai">ฝ่ายบัญชี</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 space-y-3 text-sm">
+                  <h3 class="font-bold font-thai mb-2">ข้อมูลผู้รับเงิน</h3>
+                  <div class="flex justify-between"><span class="text-[#6B6B85] font-thai">ชื่อ</span><span class="font-semibold text-right">Phuket Digital</span></div>
+                  <div class="flex justify-between"><span class="text-[#6B6B85] font-thai">ธนาคาร</span><span class="font-semibold">Kasikorn</span></div>
+                  <div class="flex justify-between"><span class="text-[#6B6B85] font-thai">เลขบัญชี</span><span class="font-mono font-semibold">123-4-56789-0</span></div>
+                  <div class="flex justify-between border-t border-[#F0EEF7] pt-3"><span class="text-[#6B6B85] font-thai">วิธีจ่าย</span><span class="font-semibold">Bank Transfer</span></div>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- APPROVAL INBOX -->
-      <div id="page-approvals" class="page p-8">
-        <div class="mb-6">
-          <div class="text-xs uppercase tracking-widest text-[#D9603F] mb-2">Approval Inbox</div>
-          <h1 class="text-3xl font-semibold font-thai">กล่องอนุมัติ</h1>
-          <p class="text-sm text-[#4A5D75] mt-1 font-thai">Memo ที่รอคุณอนุมัติ — ทั้งหมด <strong class="text-[#D9603F]">7 รายการ</strong></p>
-        </div>
-
-        <!-- Tabs -->
-        <div class="flex gap-1 mb-4 border-b border-[#E8E3D6]">
-          <button class="px-4 py-2.5 text-sm font-medium border-b-2 border-[#0F2540] text-[#0F2540] font-thai">รออนุมัติ <span class="ml-1 font-mono text-xs bg-[#D9603F] text-white px-1.5 rounded">7</span></button>
-          <button class="px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-[#8A99AE] hover:text-[#0F2540] font-thai">อนุมัติแล้ว</button>
-          <button class="px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-[#8A99AE] hover:text-[#0F2540] font-thai">Rejected</button>
-          <button class="px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-[#8A99AE] hover:text-[#0F2540] font-thai">ส่งกลับแก้ไข</button>
-        </div>
-
-        <!-- Cards -->
-        <div class="space-y-3" id="approval-cards"></div>
-      </div>
-
-      <!-- PAYMENT MANAGEMENT -->
-      <div id="page-payments" class="page p-8">
-        <div class="mb-6">
-          <div class="text-xs uppercase tracking-widest text-[#D9603F] mb-2">Payment Management</div>
-          <h1 class="text-3xl font-semibold font-thai">การจ่ายเงิน</h1>
-          <p class="text-sm text-[#4A5D75] mt-1 font-thai">Memo ที่อนุมัติแล้ว รอดำเนินการจ่ายเงิน — สำหรับฝ่ายบัญชี</p>
-        </div>
-
-        <div class="grid grid-cols-3 gap-4 mb-6">
-          <div class="bg-white rounded-xl p-5 border border-[#E8E3D6] border-l-4 border-l-[#C8932A]">
-            <div class="text-xs uppercase tracking-widest text-[#8A99AE] font-thai">รอจ่ายเงิน</div>
-            <div class="text-2xl font-semibold font-mono mt-2">฿485,200</div>
-            <div class="text-xs text-[#4A5D75] mt-1 font-thai">12 รายการ</div>
+        <!-- APPROVALS -->
+        <div id="page-approvals" class="page">
+          <div class="mb-6">
+            <h1 class="text-4xl font-extrabold font-thai">กล่อง <span class="text-[#5B3FE5]">อนุมัติ</span></h1>
+            <p class="text-sm text-[#6B6B85] mt-1.5 font-thai">Memo ที่รอคุณอนุมัติ — <strong class="text-[#FF5757]">7 รายการ</strong></p>
           </div>
-          <div class="bg-white rounded-xl p-5 border border-[#E8E3D6] border-l-4 border-l-[#3A6FA0]">
-            <div class="text-xs uppercase tracking-widest text-[#8A99AE] font-thai">กำลังดำเนินการ</div>
-            <div class="text-2xl font-semibold font-mono mt-2">฿128,500</div>
-            <div class="text-xs text-[#4A5D75] mt-1 font-thai">3 รายการ</div>
+
+          <div class="flex gap-1 mb-5">
+            <button class="btn-purple px-5 py-2.5 rounded-full text-sm font-thai">รออนุมัติ <span class="ml-2 font-mono">7</span></button>
+            <button class="bg-white px-5 py-2.5 rounded-full text-sm font-bold text-[#1A1A2E] font-thai border border-[#EBE5F7]">อนุมัติแล้ว</button>
+            <button class="bg-white px-5 py-2.5 rounded-full text-sm font-bold text-[#1A1A2E] font-thai border border-[#EBE5F7]">Rejected</button>
+            <button class="bg-white px-5 py-2.5 rounded-full text-sm font-bold text-[#1A1A2E] font-thai border border-[#EBE5F7]">ส่งกลับแก้ไข</button>
           </div>
-          <div class="bg-white rounded-xl p-5 border border-[#E8E3D6] border-l-4 border-l-[#2D8F7C]">
-            <div class="text-xs uppercase tracking-widest text-[#8A99AE] font-thai">จ่ายแล้วเดือนนี้</div>
-            <div class="text-2xl font-semibold font-mono mt-2">฿1,820,400</div>
-            <div class="text-xs text-[#4A5D75] mt-1 font-thai">42 รายการ</div>
+
+          <div class="space-y-3" id="approval-cards"></div>
+        </div>
+
+        <!-- PAYMENTS -->
+        <div id="page-payments" class="page">
+          <div class="mb-6">
+            <h1 class="text-4xl font-extrabold font-thai">การ <span class="text-[#5B3FE5]">จ่ายเงิน</span></h1>
+            <p class="text-sm text-[#6B6B85] mt-1.5 font-thai">Memo ที่อนุมัติแล้ว รอดำเนินการ — สำหรับฝ่ายบัญชี</p>
           </div>
-        </div>
 
-        <div class="bg-white rounded-xl border border-[#E8E3D6] overflow-hidden">
-          <table class="w-full text-sm">
-            <thead class="bg-[#FBFAF6] text-[10px] uppercase tracking-widest text-[#8A99AE]">
-              <tr>
-                <th class="text-left px-6 py-3">Memo No</th>
-                <th class="text-left py-3 font-thai">ผู้รับเงิน</th>
-                <th class="text-left py-3 font-thai">ธนาคาร</th>
-                <th class="text-right py-3 font-thai">จำนวนเงิน</th>
-                <th class="text-left py-3 font-thai">กำหนดจ่าย</th>
-                <th class="text-left py-3 font-thai">สถานะ</th>
-                <th class="px-6 text-right py-3 font-thai">การดำเนินการ</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="border-t border-[#E8E3D6] table-row">
-                <td class="px-6 py-3.5 font-mono text-xs font-medium">Lo-PKT-2026-05-008</td>
-                <td class="py-3.5 font-thai">อู่ซ่อมเรือพังงาบริการ</td>
-                <td class="py-3.5 text-xs"><div>SCB</div><div class="font-mono text-[#8A99AE]">456-1-23789-0</div></td>
-                <td class="py-3.5 text-right font-mono font-semibold">128,500.00</td>
-                <td class="py-3.5 text-xs"><div class="font-thai text-[#D9603F] font-medium">วันนี้</div><div class="text-[#8A99AE]">6 พ.ค. 2026</div></td>
-                <td class="py-3.5"><span class="badge st-payment"><span class="badge-dot bg-[#C8932A]"></span>Processing</span></td>
-                <td class="px-6 py-3.5 text-right">
-                  <button class="btn-accent px-3 py-1.5 rounded-lg text-xs font-medium font-thai inline-flex items-center gap-1.5">
-                    <i data-lucide="upload" class="w-3 h-3"></i>แนบ Slip
-                  </button>
-                </td>
-              </tr>
-              <tr class="border-t border-[#E8E3D6] table-row">
-                <td class="px-6 py-3.5 font-mono text-xs font-medium">Lo-MKT-2026-05-007</td>
-                <td class="py-3.5 font-thai">Phuket Digital Agency</td>
-                <td class="py-3.5 text-xs"><div>Kasikorn</div><div class="font-mono text-[#8A99AE]">123-4-56789-0</div></td>
-                <td class="py-3.5 text-right font-mono font-semibold">85,300.00</td>
-                <td class="py-3.5 text-xs"><div class="font-thai">8 พ.ค. 2026</div><div class="text-[#8A99AE]">ใน 2 วัน</div></td>
-                <td class="py-3.5"><span class="badge st-director"><span class="badge-dot bg-[#2D8F7C]"></span>Ready to Pay</span></td>
-                <td class="px-6 py-3.5 text-right">
-                  <button class="btn-primary px-3 py-1.5 rounded-lg text-xs font-medium font-thai inline-flex items-center gap-1.5">
-                    <i data-lucide="banknote" class="w-3 h-3"></i>Mark Paid
-                  </button>
-                </td>
-              </tr>
-              <tr class="border-t border-[#E8E3D6] table-row">
-                <td class="px-6 py-3.5 font-mono text-xs font-medium">AS-RSV-2026-05-004</td>
-                <td class="py-3.5 font-thai">Patong Hotel Booking</td>
-                <td class="py-3.5 text-xs"><div>Bangkok Bank</div><div class="font-mono text-[#8A99AE]">789-0-12345-6</div></td>
-                <td class="py-3.5 text-right font-mono font-semibold">62,400.00</td>
-                <td class="py-3.5 text-xs"><div class="font-thai">10 พ.ค. 2026</div><div class="text-[#8A99AE]">ใน 4 วัน</div></td>
-                <td class="py-3.5"><span class="badge st-director"><span class="badge-dot bg-[#2D8F7C]"></span>Ready to Pay</span></td>
-                <td class="px-6 py-3.5 text-right">
-                  <button class="btn-primary px-3 py-1.5 rounded-lg text-xs font-medium font-thai inline-flex items-center gap-1.5">
-                    <i data-lucide="banknote" class="w-3 h-3"></i>Mark Paid
-                  </button>
-                </td>
-              </tr>
-              <tr class="border-t border-[#E8E3D6] table-row">
-                <td class="px-6 py-3.5 font-mono text-xs font-medium">Lo-MEC-2026-05-006</td>
-                <td class="py-3.5 font-thai">บริษัท อะไหล่เรือไทย</td>
-                <td class="py-3.5 text-xs"><div>KTB</div><div class="font-mono text-[#8A99AE]">012-3-45678-9</div></td>
-                <td class="py-3.5 text-right font-mono font-semibold">209,000.00</td>
-                <td class="py-3.5 text-xs"><div class="font-thai">12 พ.ค. 2026</div><div class="text-[#8A99AE]">ใน 6 วัน</div></td>
-                <td class="py-3.5"><span class="badge st-director"><span class="badge-dot bg-[#2D8F7C]"></span>Ready to Pay</span></td>
-                <td class="px-6 py-3.5 text-right">
-                  <button class="btn-primary px-3 py-1.5 rounded-lg text-xs font-medium font-thai inline-flex items-center gap-1.5">
-                    <i data-lucide="banknote" class="w-3 h-3"></i>Mark Paid
-                  </button>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- MASTER DATA -->
-      <div id="page-master" class="page p-8">
-        <div class="mb-6">
-          <div class="text-xs uppercase tracking-widest text-[#D9603F] mb-2">Admin</div>
-          <h1 class="text-3xl font-semibold font-thai">Master Data</h1>
-          <p class="text-sm text-[#4A5D75] mt-1 font-thai">จัดการข้อมูลหลักของระบบ</p>
-        </div>
-
-        <div class="grid grid-cols-2 gap-6">
-          <!-- Companies -->
-          <div class="bg-white rounded-xl border border-[#E8E3D6] overflow-hidden">
-            <div class="px-6 py-4 border-b border-[#E8E3D6] flex justify-between items-center">
-              <div class="flex items-center gap-2"><i data-lucide="building" class="w-4 h-4 text-[#D9603F]"></i><h3 class="font-semibold font-thai">บริษัท</h3></div>
-              <button class="btn-ghost text-xs px-2 py-1 rounded font-thai">+ เพิ่ม</button>
+          <div class="grid grid-cols-3 gap-4 mb-5">
+            <div class="bg-white rounded-3xl p-5 border-l-8 border-[#FFB547]">
+              <div class="text-xs uppercase tracking-widest text-[#6B6B85] font-bold font-thai">รอจ่ายเงิน</div>
+              <div class="text-3xl font-extrabold font-mono mt-2">฿485,200</div>
+              <div class="text-xs text-[#A8A8C0] mt-1 font-thai">12 รายการ</div>
             </div>
+            <div class="bg-white rounded-3xl p-5 border-l-8 border-[#4A7BFF]">
+              <div class="text-xs uppercase tracking-widest text-[#6B6B85] font-bold font-thai">กำลังดำเนินการ</div>
+              <div class="text-3xl font-extrabold font-mono mt-2">฿128,500</div>
+              <div class="text-xs text-[#A8A8C0] mt-1 font-thai">3 รายการ</div>
+            </div>
+            <div class="bg-white rounded-3xl p-5 border-l-8 border-[#C5F26A]">
+              <div class="text-xs uppercase tracking-widest text-[#6B6B85] font-bold font-thai">จ่ายแล้วเดือนนี้</div>
+              <div class="text-3xl font-extrabold font-mono mt-2">฿1.82M</div>
+              <div class="text-xs text-[#A8A8C0] mt-1 font-thai">42 รายการ</div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl overflow-hidden">
             <table class="w-full text-sm">
-              <thead class="bg-[#FBFAF6] text-[10px] uppercase tracking-widest text-[#8A99AE]"><tr><th class="text-left px-6 py-3">Code</th><th class="text-left py-3 font-thai">ชื่อบริษัท</th><th class="text-left py-3 font-thai">แผนก</th><th class="px-6"></th></tr></thead>
+              <thead class="bg-[#F8F5FF] text-[10px] uppercase tracking-widest text-[#6B6B85]">
+                <tr>
+                  <th class="text-left px-6 py-4 font-bold">Memo No</th>
+                  <th class="text-left py-4 font-bold font-thai">ผู้รับเงิน</th>
+                  <th class="text-left py-4 font-bold font-thai">ธนาคาร</th>
+                  <th class="text-right py-4 font-bold font-thai">จำนวน</th>
+                  <th class="text-left py-4 font-bold font-thai">กำหนดจ่าย</th>
+                  <th class="text-left py-4 font-bold font-thai">สถานะ</th>
+                  <th class="px-6 text-right py-4 font-bold font-thai">การดำเนินการ</th>
+                </tr>
+              </thead>
               <tbody>
-                <tr class="border-t border-[#E8E3D6] table-row"><td class="px-6 py-3"><span class="font-mono font-bold text-[#D9603F]">Lo</span></td><td class="py-3 font-thai">LOVE ISLAND CO., LTD.</td><td class="py-3 font-mono text-xs">14</td><td class="px-6"><i data-lucide="more-horizontal" class="w-4 h-4 text-[#8A99AE]"></i></td></tr>
-                <tr class="border-t border-[#E8E3D6] table-row"><td class="px-6 py-3"><span class="font-mono font-bold text-[#3A6FA0]">AS</span></td><td class="py-3 font-thai">ANDAMAN SUNDAY CO., LTD.</td><td class="py-3 font-mono text-xs">6</td><td class="px-6"><i data-lucide="more-horizontal" class="w-4 h-4 text-[#8A99AE]"></i></td></tr>
+                <tr class="border-t border-[#F0EEF7] table-row">
+                  <td class="px-6 py-3.5 font-mono text-xs font-bold">Lo-PKT-2026-05-008</td>
+                  <td class="py-3.5 font-thai font-semibold">อู่ซ่อมเรือพังงาบริการ</td>
+                  <td class="py-3.5 text-xs"><div class="font-semibold">SCB</div><div class="font-mono text-[#A8A8C0]">456-1-23789-0</div></td>
+                  <td class="py-3.5 text-right font-mono font-bold">128,500</td>
+                  <td class="py-3.5 text-xs"><div class="font-thai text-[#FF5757] font-bold">วันนี้</div><div class="text-[#A8A8C0]">6 พ.ค.</div></td>
+                  <td class="py-3.5"><span class="badge st-payment">Processing</span></td>
+                  <td class="px-6 py-3.5 text-right">
+                    <button class="btn-purple px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 font-thai inline-flex"><i data-lucide="upload" class="w-3 h-3"></i>แนบ Slip</button>
+                  </td>
+                </tr>
+                <tr class="border-t border-[#F0EEF7] table-row">
+                  <td class="px-6 py-3.5 font-mono text-xs font-bold">Lo-MKT-2026-05-007</td>
+                  <td class="py-3.5 font-thai font-semibold">Phuket Digital Agency</td>
+                  <td class="py-3.5 text-xs"><div class="font-semibold">Kasikorn</div><div class="font-mono text-[#A8A8C0]">123-4-56789-0</div></td>
+                  <td class="py-3.5 text-right font-mono font-bold">85,300</td>
+                  <td class="py-3.5 text-xs"><div class="font-thai font-semibold">8 พ.ค.</div><div class="text-[#A8A8C0]">ใน 2 วัน</div></td>
+                  <td class="py-3.5"><span class="badge st-director">Ready</span></td>
+                  <td class="px-6 py-3.5 text-right">
+                    <button class="btn-lime px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 font-thai inline-flex"><i data-lucide="banknote" class="w-3 h-3"></i>Mark Paid</button>
+                  </td>
+                </tr>
+                <tr class="border-t border-[#F0EEF7] table-row">
+                  <td class="px-6 py-3.5 font-mono text-xs font-bold">AS-RSV-2026-05-004</td>
+                  <td class="py-3.5 font-thai font-semibold">Patong Hotel Booking</td>
+                  <td class="py-3.5 text-xs"><div class="font-semibold">Bangkok Bank</div><div class="font-mono text-[#A8A8C0]">789-0-12345-6</div></td>
+                  <td class="py-3.5 text-right font-mono font-bold">62,400</td>
+                  <td class="py-3.5 text-xs"><div class="font-thai font-semibold">10 พ.ค.</div><div class="text-[#A8A8C0]">ใน 4 วัน</div></td>
+                  <td class="py-3.5"><span class="badge st-director">Ready</span></td>
+                  <td class="px-6 py-3.5 text-right">
+                    <button class="btn-lime px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 font-thai inline-flex"><i data-lucide="banknote" class="w-3 h-3"></i>Mark Paid</button>
+                  </td>
+                </tr>
+                <tr class="border-t border-[#F0EEF7] table-row">
+                  <td class="px-6 py-3.5 font-mono text-xs font-bold">Lo-MEC-2026-05-006</td>
+                  <td class="py-3.5 font-thai font-semibold">บริษัท อะไหล่เรือไทย</td>
+                  <td class="py-3.5 text-xs"><div class="font-semibold">KTB</div><div class="font-mono text-[#A8A8C0]">012-3-45678-9</div></td>
+                  <td class="py-3.5 text-right font-mono font-bold">209,000</td>
+                  <td class="py-3.5 text-xs"><div class="font-thai font-semibold">12 พ.ค.</div><div class="text-[#A8A8C0]">ใน 6 วัน</div></td>
+                  <td class="py-3.5"><span class="badge st-director">Ready</span></td>
+                  <td class="px-6 py-3.5 text-right">
+                    <button class="btn-lime px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 font-thai inline-flex"><i data-lucide="banknote" class="w-3 h-3"></i>Mark Paid</button>
+                  </td>
+                </tr>
               </tbody>
             </table>
           </div>
+        </div>
 
-          <!-- Roles -->
-          <div class="bg-white rounded-xl border border-[#E8E3D6] overflow-hidden">
-            <div class="px-6 py-4 border-b border-[#E8E3D6] flex justify-between items-center">
-              <div class="flex items-center gap-2"><i data-lucide="shield" class="w-4 h-4 text-[#D9603F]"></i><h3 class="font-semibold font-thai">บทบาทผู้ใช้</h3></div>
-              <button class="btn-ghost text-xs px-2 py-1 rounded font-thai">+ เพิ่ม</button>
-            </div>
-            <div class="p-3">
-              <div class="grid grid-cols-2 gap-2 text-xs">
-                <div class="bg-[#FBFAF6] rounded-lg p-3"><div class="font-medium">Admin</div><div class="text-[#8A99AE] mt-0.5 font-mono">2 users</div></div>
-                <div class="bg-[#FBFAF6] rounded-lg p-3"><div class="font-medium">Requester</div><div class="text-[#8A99AE] mt-0.5 font-mono">38 users</div></div>
-                <div class="bg-[#FBFAF6] rounded-lg p-3"><div class="font-medium">Department Manager</div><div class="text-[#8A99AE] mt-0.5 font-mono">14 users</div></div>
-                <div class="bg-[#FBFAF6] rounded-lg p-3"><div class="font-medium">Accounting</div><div class="text-[#8A99AE] mt-0.5 font-mono">5 users</div></div>
-                <div class="bg-[#FBFAF6] rounded-lg p-3"><div class="font-medium">Director</div><div class="text-[#8A99AE] mt-0.5 font-mono">3 users</div></div>
-                <div class="bg-[#FBFAF6] rounded-lg p-3"><div class="font-medium">Viewer</div><div class="text-[#8A99AE] mt-0.5 font-mono">8 users</div></div>
-              </div>
-            </div>
+        <!-- MASTER DATA -->
+        <div id="page-master" class="page">
+          <div class="mb-6">
+            <h1 class="text-4xl font-extrabold font-thai">Master <span class="text-[#5B3FE5]">Data</span></h1>
+            <p class="text-sm text-[#6B6B85] mt-1.5 font-thai">จัดการข้อมูลหลักของระบบ</p>
           </div>
 
-          <!-- Departments -->
-          <div class="bg-white rounded-xl border border-[#E8E3D6] overflow-hidden col-span-2">
-            <div class="px-6 py-4 border-b border-[#E8E3D6] flex justify-between items-center">
-              <div class="flex items-center gap-2"><i data-lucide="users-2" class="w-4 h-4 text-[#D9603F]"></i><h3 class="font-semibold font-thai">แผนก</h3><span class="text-xs text-[#8A99AE]">(20 แผนก / 2 บริษัท)</span></div>
-              <button class="btn-ghost text-xs px-2 py-1 rounded font-thai">+ เพิ่มแผนก</button>
-            </div>
-            <div class="grid grid-cols-2 divide-x divide-[#E8E3D6]">
-              <div class="p-5">
-                <div class="text-xs uppercase tracking-widest text-[#D9603F] font-mono mb-3">Lo · LOVE ISLAND</div>
-                <div class="grid grid-cols-2 gap-2 text-xs">
-                  <div class="border border-[#E8E3D6] rounded px-3 py-2 flex items-center justify-between"><span class="font-thai">SECRETARY</span><span class="font-mono text-[#8A99AE]">SEC</span></div>
-                  <div class="border border-[#E8E3D6] rounded px-3 py-2 flex items-center justify-between"><span class="font-thai">HUMAN RESOURCES</span><span class="font-mono text-[#8A99AE]">HR</span></div>
-                  <div class="border border-[#E8E3D6] rounded px-3 py-2 flex items-center justify-between"><span class="font-thai">ACCOUNTING</span><span class="font-mono text-[#8A99AE]">ACC</span></div>
-                  <div class="border border-[#E8E3D6] rounded px-3 py-2 flex items-center justify-between"><span class="font-thai">BUSINESS DEV / PR</span><span class="font-mono text-[#8A99AE]">BDPR</span></div>
-                  <div class="border border-[#E8E3D6] rounded px-3 py-2 flex items-center justify-between"><span class="font-thai">MARKETING</span><span class="font-mono text-[#8A99AE]">MKT</span></div>
-                  <div class="border border-[#E8E3D6] rounded px-3 py-2 flex items-center justify-between"><span class="font-thai">SALES AGENT</span><span class="font-mono text-[#8A99AE]">SA</span></div>
-                  <div class="border border-[#E8E3D6] rounded px-3 py-2 flex items-center justify-between"><span class="font-thai">RESERVATION</span><span class="font-mono text-[#8A99AE]">RSV</span></div>
-                  <div class="border border-[#E8E3D6] rounded px-3 py-2 flex items-center justify-between"><span class="font-thai">ONLINE</span><span class="font-mono text-[#8A99AE]">ONL</span></div>
-                  <div class="border border-[#E8E3D6] rounded px-3 py-2 flex items-center justify-between"><span class="font-thai">SERVICE</span><span class="font-mono text-[#8A99AE]">SRV</span></div>
-                  <div class="border border-[#E8E3D6] rounded px-3 py-2 flex items-center justify-between"><span class="font-thai">MECHANIC</span><span class="font-mono text-[#8A99AE]">MEC</span></div>
-                  <div class="border border-[#E8E3D6] rounded px-3 py-2 flex items-center justify-between"><span class="font-thai">PHUKET PORT</span><span class="font-mono text-[#8A99AE]">PKT</span></div>
-                  <div class="border border-[#E8E3D6] rounded px-3 py-2 flex items-center justify-between"><span class="font-thai">TAP LAMU PORT</span><span class="font-mono text-[#8A99AE]">TLP</span></div>
-                  <div class="border border-[#E8E3D6] rounded px-3 py-2 flex items-center justify-between"><span class="font-thai">RANONG PORT</span><span class="font-mono text-[#8A99AE]">RNG</span></div>
-                  <div class="border border-[#E8E3D6] rounded px-3 py-2 flex items-center justify-between"><span class="font-thai">TAP LAMU SHOP</span><span class="font-mono text-[#8A99AE]">TLS</span></div>
-                </div>
+          <div class="grid grid-cols-2 gap-4">
+            <!-- Companies -->
+            <div class="bg-white rounded-3xl overflow-hidden">
+              <div class="px-6 py-5 flex justify-between items-center border-b border-[#F0EEF7]">
+                <div class="flex items-center gap-2"><i data-lucide="building" class="w-4 h-4 text-[#5B3FE5]"></i><h3 class="font-bold font-thai">บริษัท</h3></div>
+                <button class="btn-lime text-xs px-3 py-1.5 rounded-full font-thai">+ เพิ่ม</button>
               </div>
-              <div class="p-5">
-                <div class="text-xs uppercase tracking-widest text-[#3A6FA0] font-mono mb-3">AS · ANDAMAN SUNDAY</div>
+              <table class="w-full text-sm">
+                <thead class="bg-[#F8F5FF] text-[10px] uppercase tracking-widest text-[#6B6B85]"><tr><th class="text-left px-6 py-3 font-bold">Code</th><th class="text-left py-3 font-bold font-thai">ชื่อบริษัท</th><th class="text-left py-3 font-bold font-thai">แผนก</th><th class="px-6"></th></tr></thead>
+                <tbody>
+                  <tr class="border-t border-[#F0EEF7] table-row"><td class="px-6 py-4"><span class="badge bg-[#EBE3FF] text-[#5B3FE5] font-mono">Lo</span></td><td class="py-4 font-thai font-semibold">LOVE ISLAND CO., LTD.</td><td class="py-4 font-mono text-xs">14</td><td class="px-6"><i data-lucide="more-horizontal" class="w-4 h-4 text-[#A8A8C0]"></i></td></tr>
+                  <tr class="border-t border-[#F0EEF7] table-row"><td class="px-6 py-4"><span class="badge bg-[#DCFAE6] text-[#1F8B4F] font-mono">AS</span></td><td class="py-4 font-thai font-semibold">ANDAMAN SUNDAY CO., LTD.</td><td class="py-4 font-mono text-xs">6</td><td class="px-6"><i data-lucide="more-horizontal" class="w-4 h-4 text-[#A8A8C0]"></i></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Roles -->
+            <div class="bg-white rounded-3xl overflow-hidden">
+              <div class="px-6 py-5 flex justify-between items-center border-b border-[#F0EEF7]">
+                <div class="flex items-center gap-2"><i data-lucide="shield" class="w-4 h-4 text-[#5B3FE5]"></i><h3 class="font-bold font-thai">บทบาทผู้ใช้</h3></div>
+                <button class="btn-lime text-xs px-3 py-1.5 rounded-full font-thai">+ เพิ่ม</button>
+              </div>
+              <div class="p-4">
                 <div class="grid grid-cols-2 gap-2 text-xs">
-                  <div class="border border-[#E8E3D6] rounded px-3 py-2 flex items-center justify-between"><span class="font-thai">SALES AGENT</span><span class="font-mono text-[#8A99AE]">SA</span></div>
-                  <div class="border border-[#E8E3D6] rounded px-3 py-2 flex items-center justify-between"><span class="font-thai">HUMAN RESOURCES</span><span class="font-mono text-[#8A99AE]">HR</span></div>
-                  <div class="border border-[#E8E3D6] rounded px-3 py-2 flex items-center justify-between"><span class="font-thai">ACCOUNTING</span><span class="font-mono text-[#8A99AE]">ACC</span></div>
-                  <div class="border border-[#E8E3D6] rounded px-3 py-2 flex items-center justify-between"><span class="font-thai">MARKETING</span><span class="font-mono text-[#8A99AE]">MKT</span></div>
-                  <div class="border border-[#E8E3D6] rounded px-3 py-2 flex items-center justify-between"><span class="font-thai">ONLINE</span><span class="font-mono text-[#8A99AE]">ONL</span></div>
-                  <div class="border border-[#E8E3D6] rounded px-3 py-2 flex items-center justify-between"><span class="font-thai">RESERVATION</span><span class="font-mono text-[#8A99AE]">RSV</span></div>
+                  <div class="bg-[#F8F5FF] rounded-2xl p-3"><div class="font-bold">Admin</div><div class="text-[#A8A8C0] mt-0.5 font-mono text-[10px]">2 users</div></div>
+                  <div class="bg-[#F8F5FF] rounded-2xl p-3"><div class="font-bold">Requester</div><div class="text-[#A8A8C0] mt-0.5 font-mono text-[10px]">38 users</div></div>
+                  <div class="bg-[#F8F5FF] rounded-2xl p-3"><div class="font-bold">Manager</div><div class="text-[#A8A8C0] mt-0.5 font-mono text-[10px]">14 users</div></div>
+                  <div class="bg-[#F8F5FF] rounded-2xl p-3"><div class="font-bold">Accounting</div><div class="text-[#A8A8C0] mt-0.5 font-mono text-[10px]">5 users</div></div>
+                  <div class="bg-[#F8F5FF] rounded-2xl p-3"><div class="font-bold">Director</div><div class="text-[#A8A8C0] mt-0.5 font-mono text-[10px]">3 users</div></div>
+                  <div class="bg-[#F8F5FF] rounded-2xl p-3"><div class="font-bold">Viewer</div><div class="text-[#A8A8C0] mt-0.5 font-mono text-[10px]">8 users</div></div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- Expense Categories -->
-          <div class="bg-white rounded-xl border border-[#E8E3D6] overflow-hidden col-span-2">
-            <div class="px-6 py-4 border-b border-[#E8E3D6] flex justify-between items-center">
-              <div class="flex items-center gap-2"><i data-lucide="tags" class="w-4 h-4 text-[#D9603F]"></i><h3 class="font-semibold font-thai">หมวดค่าใช้จ่าย</h3></div>
-              <button class="btn-ghost text-xs px-2 py-1 rounded font-thai">+ เพิ่มหมวด</button>
+            <!-- Departments -->
+            <div class="bg-white rounded-3xl overflow-hidden col-span-2">
+              <div class="px-6 py-5 flex justify-between items-center border-b border-[#F0EEF7]">
+                <div class="flex items-center gap-2"><i data-lucide="users-2" class="w-4 h-4 text-[#5B3FE5]"></i><h3 class="font-bold font-thai">แผนก</h3><span class="text-xs text-[#A8A8C0]">(20 แผนก)</span></div>
+                <button class="btn-lime text-xs px-3 py-1.5 rounded-full font-thai">+ เพิ่มแผนก</button>
+              </div>
+              <div class="grid grid-cols-2 divide-x divide-[#F0EEF7]">
+                <div class="p-5">
+                  <div class="badge bg-[#EBE3FF] text-[#5B3FE5] font-mono mb-3">Lo · LOVE ISLAND</div>
+                  <div class="grid grid-cols-2 gap-2 text-xs">
+                    <div class="bg-[#F8F5FF] rounded-xl px-3 py-2 flex items-center justify-between"><span class="font-thai font-semibold">SECRETARY</span><span class="font-mono text-[#A8A8C0]">SEC</span></div>
+                    <div class="bg-[#F8F5FF] rounded-xl px-3 py-2 flex items-center justify-between"><span class="font-thai font-semibold">HR</span><span class="font-mono text-[#A8A8C0]">HR</span></div>
+                    <div class="bg-[#F8F5FF] rounded-xl px-3 py-2 flex items-center justify-between"><span class="font-thai font-semibold">ACCOUNTING</span><span class="font-mono text-[#A8A8C0]">ACC</span></div>
+                    <div class="bg-[#F8F5FF] rounded-xl px-3 py-2 flex items-center justify-between"><span class="font-thai font-semibold">BD / PR</span><span class="font-mono text-[#A8A8C0]">BDPR</span></div>
+                    <div class="bg-[#F8F5FF] rounded-xl px-3 py-2 flex items-center justify-between"><span class="font-thai font-semibold">MARKETING</span><span class="font-mono text-[#A8A8C0]">MKT</span></div>
+                    <div class="bg-[#F8F5FF] rounded-xl px-3 py-2 flex items-center justify-between"><span class="font-thai font-semibold">SALES AGENT</span><span class="font-mono text-[#A8A8C0]">SA</span></div>
+                    <div class="bg-[#F8F5FF] rounded-xl px-3 py-2 flex items-center justify-between"><span class="font-thai font-semibold">RESERVATION</span><span class="font-mono text-[#A8A8C0]">RSV</span></div>
+                    <div class="bg-[#F8F5FF] rounded-xl px-3 py-2 flex items-center justify-between"><span class="font-thai font-semibold">ONLINE</span><span class="font-mono text-[#A8A8C0]">ONL</span></div>
+                    <div class="bg-[#F8F5FF] rounded-xl px-3 py-2 flex items-center justify-between"><span class="font-thai font-semibold">SERVICE</span><span class="font-mono text-[#A8A8C0]">SRV</span></div>
+                    <div class="bg-[#F8F5FF] rounded-xl px-3 py-2 flex items-center justify-between"><span class="font-thai font-semibold">MECHANIC</span><span class="font-mono text-[#A8A8C0]">MEC</span></div>
+                    <div class="bg-[#F8F5FF] rounded-xl px-3 py-2 flex items-center justify-between"><span class="font-thai font-semibold">PHUKET PORT</span><span class="font-mono text-[#A8A8C0]">PKT</span></div>
+                    <div class="bg-[#F8F5FF] rounded-xl px-3 py-2 flex items-center justify-between"><span class="font-thai font-semibold">TAP LAMU</span><span class="font-mono text-[#A8A8C0]">TLP</span></div>
+                    <div class="bg-[#F8F5FF] rounded-xl px-3 py-2 flex items-center justify-between"><span class="font-thai font-semibold">RANONG PORT</span><span class="font-mono text-[#A8A8C0]">RNG</span></div>
+                    <div class="bg-[#F8F5FF] rounded-xl px-3 py-2 flex items-center justify-between"><span class="font-thai font-semibold">TAP LAMU SHOP</span><span class="font-mono text-[#A8A8C0]">TLS</span></div>
+                  </div>
+                </div>
+                <div class="p-5">
+                  <div class="badge bg-[#DCFAE6] text-[#1F8B4F] font-mono mb-3">AS · ANDAMAN SUNDAY</div>
+                  <div class="grid grid-cols-2 gap-2 text-xs">
+                    <div class="bg-[#F8F5FF] rounded-xl px-3 py-2 flex items-center justify-between"><span class="font-thai font-semibold">SALES AGENT</span><span class="font-mono text-[#A8A8C0]">SA</span></div>
+                    <div class="bg-[#F8F5FF] rounded-xl px-3 py-2 flex items-center justify-between"><span class="font-thai font-semibold">HR</span><span class="font-mono text-[#A8A8C0]">HR</span></div>
+                    <div class="bg-[#F8F5FF] rounded-xl px-3 py-2 flex items-center justify-between"><span class="font-thai font-semibold">ACCOUNTING</span><span class="font-mono text-[#A8A8C0]">ACC</span></div>
+                    <div class="bg-[#F8F5FF] rounded-xl px-3 py-2 flex items-center justify-between"><span class="font-thai font-semibold">MARKETING</span><span class="font-mono text-[#A8A8C0]">MKT</span></div>
+                    <div class="bg-[#F8F5FF] rounded-xl px-3 py-2 flex items-center justify-between"><span class="font-thai font-semibold">ONLINE</span><span class="font-mono text-[#A8A8C0]">ONL</span></div>
+                    <div class="bg-[#F8F5FF] rounded-xl px-3 py-2 flex items-center justify-between"><span class="font-thai font-semibold">RESERVATION</span><span class="font-mono text-[#A8A8C0]">RSV</span></div>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="p-5 grid grid-cols-4 gap-2">
-              <div class="border border-[#E8E3D6] rounded-lg p-3 text-xs"><div class="font-medium font-thai">Boat Expense</div><div class="text-[#8A99AE] mt-0.5 font-mono">42 memos · ฿820K</div></div>
-              <div class="border border-[#E8E3D6] rounded-lg p-3 text-xs"><div class="font-medium font-thai">Marketing</div><div class="text-[#8A99AE] mt-0.5 font-mono">28 memos · ฿540K</div></div>
-              <div class="border border-[#E8E3D6] rounded-lg p-3 text-xs"><div class="font-medium font-thai">Fuel</div><div class="text-[#8A99AE] mt-0.5 font-mono">35 memos · ฿410K</div></div>
-              <div class="border border-[#E8E3D6] rounded-lg p-3 text-xs"><div class="font-medium font-thai">Repair & Maintenance</div><div class="text-[#8A99AE] mt-0.5 font-mono">18 memos · ฿385K</div></div>
-              <div class="border border-[#E8E3D6] rounded-lg p-3 text-xs"><div class="font-medium font-thai">Staff Welfare</div><div class="text-[#8A99AE] mt-0.5 font-mono">22 memos · ฿245K</div></div>
-              <div class="border border-[#E8E3D6] rounded-lg p-3 text-xs"><div class="font-medium font-thai">Office Supplies</div><div class="text-[#8A99AE] mt-0.5 font-mono">15 memos · ฿145K</div></div>
-              <div class="border border-[#E8E3D6] rounded-lg p-3 text-xs"><div class="font-medium font-thai">Accommodation</div><div class="text-[#8A99AE] mt-0.5 font-mono">8 memos · ฿98K</div></div>
-              <div class="border border-[#E8E3D6] rounded-lg p-3 text-xs"><div class="font-medium font-thai">Meal</div><div class="text-[#8A99AE] mt-0.5 font-mono">12 memos · ฿62K</div></div>
+
+            <!-- Categories -->
+            <div class="bg-white rounded-3xl overflow-hidden col-span-2">
+              <div class="px-6 py-5 flex justify-between items-center border-b border-[#F0EEF7]">
+                <div class="flex items-center gap-2"><i data-lucide="tags" class="w-4 h-4 text-[#5B3FE5]"></i><h3 class="font-bold font-thai">หมวดค่าใช้จ่าย</h3></div>
+                <button class="btn-lime text-xs px-3 py-1.5 rounded-full font-thai">+ เพิ่ม</button>
+              </div>
+              <div class="p-5 grid grid-cols-4 gap-3">
+                <div class="bg-[#F8F5FF] rounded-2xl p-3 text-xs"><div class="font-bold font-thai">Boat Expense</div><div class="text-[#A8A8C0] mt-0.5 font-mono text-[10px]">42 memos · ฿820K</div></div>
+                <div class="bg-[#F8F5FF] rounded-2xl p-3 text-xs"><div class="font-bold font-thai">Marketing</div><div class="text-[#A8A8C0] mt-0.5 font-mono text-[10px]">28 memos · ฿540K</div></div>
+                <div class="bg-[#F8F5FF] rounded-2xl p-3 text-xs"><div class="font-bold font-thai">Fuel</div><div class="text-[#A8A8C0] mt-0.5 font-mono text-[10px]">35 memos · ฿410K</div></div>
+                <div class="bg-[#F8F5FF] rounded-2xl p-3 text-xs"><div class="font-bold font-thai">Repair</div><div class="text-[#A8A8C0] mt-0.5 font-mono text-[10px]">18 memos · ฿385K</div></div>
+                <div class="bg-[#F8F5FF] rounded-2xl p-3 text-xs"><div class="font-bold font-thai">Staff Welfare</div><div class="text-[#A8A8C0] mt-0.5 font-mono text-[10px]">22 memos · ฿245K</div></div>
+                <div class="bg-[#F8F5FF] rounded-2xl p-3 text-xs"><div class="font-bold font-thai">Office Supplies</div><div class="text-[#A8A8C0] mt-0.5 font-mono text-[10px]">15 memos · ฿145K</div></div>
+                <div class="bg-[#F8F5FF] rounded-2xl p-3 text-xs"><div class="font-bold font-thai">Accommodation</div><div class="text-[#A8A8C0] mt-0.5 font-mono text-[10px]">8 memos · ฿98K</div></div>
+                <div class="bg-[#F8F5FF] rounded-2xl p-3 text-xs"><div class="font-bold font-thai">Meal</div><div class="text-[#A8A8C0] mt-0.5 font-mono text-[10px]">12 memos · ฿62K</div></div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
+        </div>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- Demo banner -->
 <div class="demo-banner">
-  <span class="font-thai">📱 UI Mockup — คลิก nav ด้านซ้ายเพื่อดูแต่ละหน้า</span>
+  <span class="font-thai">✨ UI v2 — Modern CRM Style</span>
   <button onclick="resetToLogin()" class="font-thai">รีเซ็ตไปหน้า Login</button>
 </div>
 
 <script>
-  // Init Lucide icons
   lucide.createIcons();
 
-  // Sample data for memo list
   const memoData = [
-    { no: 'Lo-MKT-2026-05-012', date: '6 พ.ค.', subject: 'ค่าโฆษณา Facebook Ads เดือนพฤษภาคม', requester: 'วิภา ส.', dept: 'MKT', amount: '44,430', status: 'submitted', label: 'Submitted', due: '15 พ.ค. 2026' },
-    { no: 'Lo-PKT-2026-05-008', date: '5 พ.ค.', subject: 'ค่าซ่อมเรือ Speed Boat #3', requester: 'ปิยะ ม.', dept: 'PKT', amount: '128,500', status: 'director', label: 'Director Approved', due: '8 พ.ค. 2026' },
+    { no: 'Lo-MKT-2026-05-012', date: '6 พ.ค.', subject: 'ค่าโฆษณา Facebook Ads', requester: 'วิภา ส.', dept: 'MKT', amount: '44,430', status: 'submitted', label: 'Submitted', due: '15 พ.ค.' },
+    { no: 'Lo-PKT-2026-05-008', date: '5 พ.ค.', subject: 'ค่าซ่อมเรือ Speed Boat #3', requester: 'ปิยะ ม.', dept: 'PKT', amount: '128,500', status: 'director', label: 'Director Approved', due: '8 พ.ค.' },
     { no: 'AS-SA-2026-05-005', date: '5 พ.ค.', subject: 'ค่าคอมมิชชั่นเอเย่นต์ทัวร์', requester: 'ณัฐ ภ.', dept: 'SA', amount: '82,300', status: 'paid', label: 'Paid', due: 'จ่ายแล้ว' },
-    { no: 'Lo-ACC-2026-05-003', date: '4 พ.ค.', subject: 'ค่าธรรมเนียมที่ปรึกษาภาษี Q2', requester: 'รัตนา ข.', dept: 'ACC', amount: '35,000', status: 'waiting', label: 'Waiting Receipt', due: '20 พ.ค. 2026' },
-    { no: 'Lo-HR-2026-05-002', date: '4 พ.ค.', subject: 'ค่าจัดงานเลี้ยงสังสรรค์พนักงาน', requester: 'มาลี ท.', dept: 'HR', amount: '58,000', status: 'revision', label: 'Need Revision', due: '12 พ.ค. 2026' },
-    { no: 'AS-MKT-2026-05-004', date: '3 พ.ค.', subject: 'ค่า Booth งาน Travel Fair Bangkok', requester: 'อนันต์ ก.', dept: 'MKT', amount: '95,200', status: 'submitted', label: 'Submitted', due: '11 พ.ค. 2026' },
-    { no: 'Lo-MEC-2026-05-006', date: '3 พ.ค.', subject: 'อะไหล่เครื่องยนต์เรือ Yanmar', requester: 'สุริยา ป.', dept: 'MEC', amount: '209,000', status: 'director', label: 'Director Approved', due: '12 พ.ค. 2026' },
+    { no: 'Lo-ACC-2026-05-003', date: '4 พ.ค.', subject: 'ค่าธรรมเนียมที่ปรึกษาภาษี Q2', requester: 'รัตนา ข.', dept: 'ACC', amount: '35,000', status: 'waiting', label: 'Waiting Receipt', due: '20 พ.ค.' },
+    { no: 'Lo-HR-2026-05-002', date: '4 พ.ค.', subject: 'ค่าจัดงานเลี้ยงสังสรรค์', requester: 'มาลี ท.', dept: 'HR', amount: '58,000', status: 'revision', label: 'Need Revision', due: '12 พ.ค.' },
+    { no: 'AS-MKT-2026-05-004', date: '3 พ.ค.', subject: 'ค่า Booth งาน Travel Fair Bangkok', requester: 'อนันต์ ก.', dept: 'MKT', amount: '95,200', status: 'submitted', label: 'Submitted', due: '11 พ.ค.' },
+    { no: 'Lo-MEC-2026-05-006', date: '3 พ.ค.', subject: 'อะไหล่เครื่องยนต์เรือ Yanmar', requester: 'สุริยา ป.', dept: 'MEC', amount: '209,000', status: 'director', label: 'Director Approved', due: '12 พ.ค.' },
     { no: 'Lo-RSV-2026-05-001', date: '2 พ.ค.', subject: 'ค่าจองห้องพักโรงแรมพันธมิตร', requester: 'จิตรา ส.', dept: 'RSV', amount: '52,400', status: 'closed', label: 'Closed', due: 'จ่ายแล้ว' },
-    { no: 'AS-RSV-2026-05-004', date: '2 พ.ค.', subject: 'ค่าโรงแรม Patong Hotel Block Booking', requester: 'ภัทรา จ.', dept: 'RSV', amount: '62,400', status: 'director', label: 'Director Approved', due: '10 พ.ค. 2026' },
+    { no: 'AS-RSV-2026-05-004', date: '2 พ.ค.', subject: 'ค่าโรงแรม Patong Hotel', requester: 'ภัทรา จ.', dept: 'RSV', amount: '62,400', status: 'director', label: 'Director Approved', due: '10 พ.ค.' },
     { no: 'Lo-SRV-2026-05-001', date: '1 พ.ค.', subject: 'ค่าเครื่องแบบพนักงาน Service', requester: 'ดวงใจ ร.', dept: 'SRV', amount: '38,000', status: 'closed', label: 'Closed', due: 'จ่ายแล้ว' }
   ];
-  const tbody = document.getElementById('memo-table-body');
-  tbody.innerHTML = memoData.map(m => `
-    <tr class="table-row border-t border-[#E8E3D6] cursor-pointer" onclick="navigate('memo-detail')">
-      <td class="px-6 py-3.5"><input type="checkbox" onclick="event.stopPropagation()"></td>
-      <td class="py-3.5 font-mono text-xs font-medium">${m.no}</td>
-      <td class="py-3.5 text-xs text-[#4A5D75] font-thai">${m.date}</td>
-      <td class="py-3.5">
-        <div class="font-thai text-sm">${m.subject}</div>
-        <div class="text-xs text-[#8A99AE] font-thai">${m.requester}</div>
+  document.getElementById('memo-table-body').innerHTML = memoData.map(m => `
+    <tr class="table-row border-t border-[#F0EEF7] cursor-pointer" onclick="navigate('memo-detail')">
+      <td class="px-6 py-4"><input type="checkbox" onclick="event.stopPropagation()"></td>
+      <td class="py-4 font-mono text-xs font-bold">${m.no}</td>
+      <td class="py-4">
+        <div class="font-thai font-semibold">${m.subject}</div>
+        <div class="text-xs text-[#A8A8C0] font-thai">${m.requester}</div>
       </td>
-      <td class="py-3.5 text-xs"><span class="font-mono bg-[#F7F5EF] px-2 py-0.5 rounded">${m.dept}</span></td>
-      <td class="py-3.5 text-right font-mono font-medium">฿${m.amount}</td>
-      <td class="py-3.5"><span class="badge st-${m.status}"><span class="badge-dot" style="background: currentColor; opacity: .7"></span>${m.label}</span></td>
-      <td class="py-3.5 text-xs font-thai text-[#4A5D75]">${m.due}</td>
-      <td class="px-6"><i data-lucide="chevron-right" class="w-4 h-4 text-[#8A99AE]"></i></td>
+      <td class="py-4 text-xs"><span class="font-mono bg-[#F8F5FF] px-2 py-1 rounded-full font-bold">${m.dept}</span></td>
+      <td class="py-4 text-right font-mono font-bold">฿${m.amount}</td>
+      <td class="py-4"><span class="badge st-${m.status}">${m.label}</span></td>
+      <td class="py-4 text-xs font-thai text-[#6B6B85] font-semibold">${m.due}</td>
+      <td class="px-6"><i data-lucide="chevron-right" class="w-4 h-4 text-[#A8A8C0]"></i></td>
     </tr>
   `).join('');
 
-  // Approval cards
   const approvalData = [
     { no: 'Lo-MKT-2026-05-012', subject: 'ค่าโฆษณา Facebook Ads เดือนพฤษภาคม', requester: 'วิภา สวัสดี', dept: 'MARKETING', amount: '44,430', submitted: '2 ชม.ที่แล้ว', due: '15 พ.ค.', urgent: false },
-    { no: 'Lo-PKT-2026-05-009', subject: 'ค่าซ่อมเครื่องยนต์เรือด่วน #5 — เสียกลางทะเล', requester: 'ปิยะ มาลัย', dept: 'PHUKET PORT', amount: '185,000', submitted: '5 ชม.ที่แล้ว', due: 'วันนี้', urgent: true },
+    { no: 'Lo-PKT-2026-05-009', subject: 'ค่าซ่อมเครื่องยนต์เรือด่วน — เสียกลางทะเล', requester: 'ปิยะ มาลัย', dept: 'PHUKET PORT', amount: '185,000', submitted: '5 ชม.ที่แล้ว', due: 'วันนี้', urgent: true },
     { no: 'AS-MKT-2026-05-004', subject: 'ค่า Booth งาน Travel Fair Bangkok', requester: 'อนันต์ กิตติ', dept: 'MARKETING', amount: '95,200', submitted: '1 วันที่แล้ว', due: '11 พ.ค.', urgent: false },
     { no: 'Lo-HR-2026-05-003', subject: 'ค่าฝึกอบรมพนักงานต้อนรับ', requester: 'มาลี ทองใส', dept: 'HUMAN RESOURCES', amount: '28,500', submitted: '1 วันที่แล้ว', due: '14 พ.ค.', urgent: false }
   ];
   document.getElementById('approval-cards').innerHTML = approvalData.map(a => `
-    <div class="bg-white rounded-xl border ${a.urgent ? 'border-[#D9603F] border-l-4' : 'border-[#E8E3D6]'} p-5 hover:shadow-lg hover:border-[#0F2540] transition cursor-pointer" onclick="navigate('memo-detail')">
+    <div class="bg-white rounded-3xl p-5 ${a.urgent ? 'ring-4 ring-[#FFE0E0]' : ''} hover:shadow-xl hover:-translate-y-0.5 transition cursor-pointer" onclick="navigate('memo-detail')">
       <div class="flex items-start justify-between gap-4">
         <div class="flex-1">
           <div class="flex items-center gap-2 mb-2">
-            <span class="font-mono text-xs font-semibold bg-[#F7F5EF] px-2 py-0.5 rounded">${a.no}</span>
-            ${a.urgent ? '<span class="badge st-rejected"><span class="badge-dot bg-[#B84545]"></span>ด่วน</span>' : ''}
-            <span class="text-[10px] text-[#8A99AE] font-thai">${a.submitted}</span>
+            <span class="font-mono text-xs font-bold bg-[#F8F5FF] px-3 py-1 rounded-full">${a.no}</span>
+            ${a.urgent ? '<span class="badge st-rejected">ด่วน</span>' : ''}
+            <span class="text-[10px] text-[#A8A8C0] font-thai">${a.submitted}</span>
           </div>
-          <h3 class="font-semibold font-thai">${a.subject}</h3>
-          <div class="flex items-center gap-4 text-xs text-[#4A5D75] mt-2 font-thai">
+          <h3 class="font-bold font-thai text-lg">${a.subject}</h3>
+          <div class="flex items-center gap-4 text-xs text-[#6B6B85] mt-2 font-thai font-semibold">
             <span class="flex items-center gap-1"><i data-lucide="user" class="w-3 h-3"></i>${a.requester}</span>
             <span class="flex items-center gap-1"><i data-lucide="building" class="w-3 h-3"></i>${a.dept}</span>
-            <span class="flex items-center gap-1 ${a.urgent ? 'text-[#D9603F] font-medium' : ''}"><i data-lucide="calendar" class="w-3 h-3"></i>กำหนดจ่าย: ${a.due}</span>
+            <span class="flex items-center gap-1 ${a.urgent ? 'text-[#FF5757] font-bold' : ''}"><i data-lucide="calendar" class="w-3 h-3"></i>กำหนดจ่าย: ${a.due}</span>
           </div>
         </div>
         <div class="text-right">
-          <div class="text-xs text-[#8A99AE] uppercase tracking-widest font-thai">ยอดสุทธิ</div>
-          <div class="text-2xl font-semibold font-mono mt-1">฿${a.amount}</div>
+          <div class="text-[10px] text-[#A8A8C0] uppercase tracking-widest font-bold font-thai">ยอดสุทธิ</div>
+          <div class="text-3xl font-extrabold font-mono mt-1 text-[#5B3FE5]">฿${a.amount}</div>
         </div>
       </div>
-      <div class="flex gap-2 mt-4 pt-4 border-t border-[#E8E3D6]">
-        <button onclick="event.stopPropagation()" class="btn-ghost px-3 py-1.5 rounded-lg border border-[#E8E3D6] text-xs font-medium font-thai flex items-center gap-1.5">
-          <i data-lucide="eye" class="w-3 h-3"></i>ดูรายละเอียด
-        </button>
-        <button onclick="event.stopPropagation()" class="btn-ghost px-3 py-1.5 rounded-lg border border-[#E8E3D6] text-xs font-medium text-[#D9603F] font-thai flex items-center gap-1.5">
-          <i data-lucide="message-circle" class="w-3 h-3"></i>ส่งกลับแก้ไข
-        </button>
-        <button onclick="event.stopPropagation()" class="btn-ghost px-3 py-1.5 rounded-lg border border-[#E8E3D6] text-xs font-medium text-[#B84545] font-thai flex items-center gap-1.5">
-          <i data-lucide="x" class="w-3 h-3"></i>Reject
-        </button>
-        <button onclick="event.stopPropagation()" class="btn-accent px-4 py-1.5 rounded-lg text-xs font-medium font-thai flex items-center gap-1.5 ml-auto">
-          <i data-lucide="check" class="w-3 h-3"></i>อนุมัติ
-        </button>
+      <div class="flex gap-2 mt-4 pt-4 border-t border-[#F0EEF7]">
+        <button onclick="event.stopPropagation()" class="bg-white px-3 py-1.5 rounded-full text-xs font-bold border border-[#EBE5F7] flex items-center gap-1.5 font-thai"><i data-lucide="eye" class="w-3 h-3"></i>ดูรายละเอียด</button>
+        <button onclick="event.stopPropagation()" class="bg-white px-3 py-1.5 rounded-full text-xs font-bold border border-[#EBE5F7] text-[#C26A2B] flex items-center gap-1.5 font-thai"><i data-lucide="message-circle" class="w-3 h-3"></i>ส่งกลับแก้ไข</button>
+        <button onclick="event.stopPropagation()" class="bg-white px-3 py-1.5 rounded-full text-xs font-bold border border-[#EBE5F7] text-[#FF5757] flex items-center gap-1.5 font-thai"><i data-lucide="x" class="w-3 h-3"></i>Reject</button>
+        <button onclick="event.stopPropagation()" class="btn-lime px-4 py-1.5 rounded-full text-xs flex items-center gap-1.5 ml-auto font-thai"><i data-lucide="check" class="w-3 h-3"></i>อนุมัติ</button>
       </div>
     </div>
   `).join('');
 
   lucide.createIcons();
 
-  // Navigation
   function login() {
     document.getElementById('screen-login').classList.remove('active');
     document.getElementById('screen-app').classList.add('active');
@@ -1233,25 +1371,65 @@
     document.getElementById('screen-app').classList.remove('active');
     document.getElementById('screen-login').classList.add('active');
   }
-  const breadcrumbMap = {
-    'dashboard': 'Dashboard',
-    'memos': 'Dashboard / Memo ทั้งหมด',
-    'create-memo': 'Dashboard / Memo / สร้างใหม่',
-    'memo-detail': 'Dashboard / Memo / รายละเอียด',
-    'approvals': 'Dashboard / กล่องอนุมัติ',
-    'payments': 'Dashboard / การจ่ายเงิน',
-    'master': 'Dashboard / Master Data'
-  };
   function navigate(page) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.getElementById('page-' + page).classList.add('active');
-    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-    const navMap = { 'dashboard': 0, 'memos': 1, 'create-memo': 2, 'approvals': 3, 'payments': 4, 'master': 6 };
-    const navItems = document.querySelectorAll('.nav-item');
-    if (navMap[page] !== undefined && navItems[navMap[page]]) navItems[navMap[page]].classList.add('active');
-    document.getElementById('breadcrumb').textContent = breadcrumbMap[page] || 'Dashboard';
+    const target = document.getElementById('page-' + page);
+    if (target) target.classList.add('active');
+    document.querySelectorAll('.nav-icon').forEach(n => n.classList.remove('active'));
+    document.querySelectorAll(`.nav-icon[data-page="${page}"]`).forEach(n => n.classList.add('active'));
+    document.getElementById('user-dropdown').classList.add('hidden');
     window.scrollTo(0, 0);
     setTimeout(() => lucide.createIcons(), 0);
+  }
+
+  function toggleUserDropdown() {
+    document.getElementById('user-dropdown').classList.toggle('hidden');
+    setTimeout(() => lucide.createIcons(), 0);
+  }
+  document.addEventListener('click', (e) => {
+    const dropdown = document.getElementById('user-dropdown');
+    if (!dropdown) return;
+    const profileButton = e.target.closest('#profile-avatar-btn');
+    const inDropdown = e.target.closest('#user-dropdown');
+    if (!profileButton && !inDropdown) {
+      dropdown.classList.add('hidden');
+    }
+  });
+
+  const users = {
+    requester:  { name: 'วิภา สวัสดี',         email: 'wipa@loveisland.co.th',     role: 'Requester · Marketing', initials: 'วส', gradient: 'av-gradient-1' },
+    manager:    { name: 'สมชาย เจริญสุข',     email: 'somchai@loveisland.co.th',  role: 'Manager · Marketing',   initials: 'สจ', gradient: 'av-gradient-2' },
+    accounting: { name: 'รัตนา ขจรกิตติ',     email: 'ratana@loveisland.co.th',   role: 'Accounting',            initials: 'รข', gradient: 'av-gradient-1' },
+    director:   { name: 'ประสิทธิ์ วัฒนกุล',  email: 'director@loveisland.co.th', role: 'Director',              initials: 'ปว', gradient: 'av-gradient-3' },
+    admin:      { name: 'ธนากร อภิชาติ',      email: 'admin@loveisland.co.th',    role: 'Admin · IT',            initials: 'ธอ', gradient: 'av-gradient-5' }
+  };
+  function switchUser(roleKey) {
+    const u = users[roleKey];
+    if (!u) return;
+    const btn = document.getElementById('profile-avatar-btn');
+    btn.textContent = u.initials;
+    btn.className = `w-11 h-11 rounded-2xl ${u.gradient} text-white flex items-center justify-center text-xs font-bold cursor-pointer transition hover:scale-105`;
+    document.getElementById('dropdown-current-name').textContent = u.name;
+    document.getElementById('dropdown-current-email').textContent = u.email;
+    document.getElementById('user-dropdown').classList.add('hidden');
+    showToast(`สลับเป็น: ${u.name} (${u.role})`);
+  }
+  function logout() {
+    document.getElementById('user-dropdown').classList.add('hidden');
+    document.getElementById('screen-app').classList.remove('active');
+    document.getElementById('screen-login').classList.add('active');
+    showToast('ออกจากระบบสำเร็จ');
+  }
+  function showToast(message) {
+    const existing = document.getElementById('toast');
+    if (existing) existing.remove();
+    const toast = document.createElement('div');
+    toast.id = 'toast';
+    toast.className = 'fixed top-6 right-6 bg-[#1A1A2E] text-white px-5 py-3 rounded-full shadow-2xl z-[100] font-thai text-sm flex items-center gap-2';
+    toast.style.animation = 'slideIn .3s ease, fadeOut .3s ease 2.5s forwards';
+    toast.innerHTML = `<span>✅</span><span>${message}</span>`;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
   }
 </script>
 
